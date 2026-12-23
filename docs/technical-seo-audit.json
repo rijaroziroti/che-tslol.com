@@ -1,0 +1,112 @@
+{
+  "generatedAt": "2026-12-21T11:36:52.749Z",
+  "origin": "https://cheatslol.com",
+  "htmlFiles": 82,
+  "sitemapPathCount": 56,
+  "indexableCount": 53,
+  "excludedCount": 29,
+  "checks": [
+    {
+      "id": "robots",
+      "label": "Sitemap directive (HTTPS .net)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "robots",
+      "label": "Checkout /go/ disallowed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "robots",
+      "label": "default crawlers: Allow /, Disallow /go/ only",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "sitemap",
+      "label": "sitemap-index.xml exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "https",
+      "label": "Canonical URLs use HTTPS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "https",
+      "label": "og:url uses HTTPS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "schema",
+      "label": "JSON-LD URLs use HTTPS origin",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "canonical",
+      "label": "Self-referencing canonicals on indexable pages",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "hreflang",
+      "label": "hreflang en & x-default match canonical (single-locale)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "schema",
+      "label": "JSON-LD present & valid on content pages",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "images",
+      "label": "img alt attributes (or decorative aria-hidden)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "urls",
+      "label": "Trailing-slash URL structure & friendly slugs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "crawl",
+      "label": "Internal links resolve in dist",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "sitemap",
+      "label": "All indexable HTML URLs in sitemap",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "sitemap",
+      "label": "Sitemap URLs match built routes (section XML only)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "keywords",
+      "label": "No meta keywords on noindex pages",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "index",
+      "label": "Indexability summary",
+      "ok": true,
+      "detail": "53 indexable, 29 excluded/noindex in 82 HTML files"
+    }
+  ]
+}

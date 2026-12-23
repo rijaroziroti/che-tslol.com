@@ -1,0 +1,26 @@
+---
+import { BLOG_HUB_SILOS } from '../data/blogHubSilos';
+---
+
+<section class="rounded-xl border border-border bg-muted/20 p-6 md:p-8" aria-labelledby="blog-hub-silos-title">
+  <h2 id="blog-hub-silos-title" class="text-lg font-semibold normal-case text-foreground">
+    Guides by topic (one primary URL per intent)
+  </h2>
+  <p class="mt-2 max-w-2xl text-sm text-muted-foreground">
+    One primary guide per topic — checkout paths always include <a href="/status/" class="text-primary hover:underline">status page</a> and the tier you picked.
+  </p>
+  <div class="mt-6 grid gap-6 md:grid-cols-2">
+    {BLOG_HUB_SILOS.map((silo) => (
+      <div>
+        <h3 class="text-sm font-semibold uppercase tracking-wide text-primary">{silo.title}</h3>
+        <ul class="mt-3 grid gap-2">
+          {silo.links.map((item) => (
+            <li>
+              <a href={item.href} class="text-sm text-foreground hover:text-primary hover:underline">{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>

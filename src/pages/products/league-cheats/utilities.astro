@@ -1,0 +1,184 @@
+---
+import '../../../styles/product-cheat-page.css';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { productHub, productPages } from '../../../data/products';
+import { resolvePageSeo } from '../../../config/seo';
+import { getPageH1 } from '../../../config/pageSeo';
+import PageIntro from '../../../components/PageIntro.astro';
+import { breadcrumbSchema, itemListSchema, webPageSchema } from '../../../utils/schema';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { productPath } from '../../../utils/path';
+import { Button } from '@/components/starwind/button';
+import { Prose } from '@/components/starwind/prose';
+import SeoRelatedLinks from '../../../components/SeoRelatedLinks.astro';
+import { externalLinkProps } from '../../../utils/externalLink';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/starwind/card';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/starwind/table';
+
+const utilities = productPages.filter(
+  (p) => p.kind === 'utility' && (p.slug === 'hwid-spoofer' || p.slug === 'ugc'),
+);
+const utilitiesPath = '/products/league-cheats/utilities/';
+const seo = resolvePageSeo(utilitiesPath);
+const pageH1 = getPageH1(utilitiesPath) ?? 'league Cheats Utilities — HWID Spoofer & UGC';
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Products', path: productHub.path },
+  { name: 'Compare utilities', path: '/products/league-cheats/utilities/' },
+];
+
+const utilityUseCases: Record<string, string> = {
+  'hwid-spoofer': 'New PC or hardware flag after a ban—reset how your machine appears before a new account.',
+  ugc: 'Structured appeal and account recovery workflows when access is restricted.',
+};
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  jsonLd={[
+    webPageSchema({
+      name: 'Compare league utilities',
+      description: seo.description,
+      url: '/products/league-cheats/utilities/',
+    }),
+    breadcrumbSchema(breadcrumbs),
+    itemListSchema(
+      utilities.map((product) => ({
+        name: product.title,
+        url: productPath(product.slug),
+      })),
+    ),
+  ]}
+>
+  <section class="py-8 md:py-12">
+    <div class="mx-auto max-w-6xl px-5">
+      <Breadcrumbs items={breadcrumbs} />
+
+      <PageIntro
+        h1={pageH1}
+        description="Cheat utility comparison for league on Windows—match HWID Spoofer or UGC recovery to your ban or appeal goal before checkout."
+      />
+
+      <Prose class="mt-8 max-w-none text-muted-foreground">
+        <h2>When to buy HWID Spoofer or UGC instead of cheats</h2>
+        <p>
+          Utilities exist for access problems, not for winning team fights. HWID Spoofer helps when anti-cheat flagged
+          your machine and new accounts fail on the same PC. UGC tools organize appeals when Windows PC or account access is
+          restricted. league Cheats—ESP, aim assist, ranked helpers—live on the{' '}
+          <a href={productHub.path}>products hub</a> and the <a href="/products/league-cheats/lite/">Lite</a> and{' '}
+          <a href="/products/league-cheats/pro/">Pro</a> tier pages.
+        </p>
+        <h2>HWID Spoofer in plain language</h2>
+        <p>
+          Spoofing rotates how your hardware presents itself after a hardware-style enforcement. It is not a substitute
+          for reading the status page banner, taking a restore point, or verifying identifiers after
+          reboot. If you are deciding between spoofing and abandoning the PC profile entirely, use{' '}
+          <a href="/products/league-cheats/hwid-spoofer/">HWID Spoofer</a>. Setup depth stays on the{' '}
+          <a href="/blog/hwid/">HWID blog guide</a>; commercial intent stays on the HWID product page.
+        </p>
+        <h2>UGC recovery in plain language</h2>
+        <p>
+          UGC is for structured documentation and follow-up when an account is held or restricted. Some bans cannot be
+          reversed. Pair UGC with HWID only when hardware and account issues both exist—see the{' '}
+          <a href="/products/league-cheats/utilities/">utilities hub</a> for the matrix.
+        </p>
+        <h2>How checkout works</h2>
+        <p>
+          Open a utility product page for screenshots and requirements, then use Get access on that page for secure
+          partner checkout. Keys deliver through the portal; Discord support handles stuck installs when you include your
+          order ID. Need combat modules too? Compare <a href="/products/league-cheats/pro/">Pro</a> or read the{' '}
+          <a href="/blog/features/">features guide</a> after support confirms availability—not while a utility workflow is still
+          unfinished.
+        </p>
+        <h2>What not to buy for a ban</h2>
+        <p>
+          Soft aim, silent aim, or skin cosmetics will not clear a hardware flag or Windows PC hold. Buying Lite or Pro during an
+          unresolved HWID problem usually creates more tickets. Finish recovery first, confirm you can launch into
+          free roam, then reconsider combat modules using the{' '}
+          <a href="/blog/are-league-cheats-safe/">safety guide</a>.
+        </p>
+        <h2>Cloud DMA, radar, and strike timing (linked guides)</h2>
+        <p>
+          If you searched for a League of Legends DMA cheat, compare the Cloud DMA hardware requirements and supported features
+          with the standard PC products before checkout. DMA describes a setup approach; it does not by itself confirm
+          which ESP, radar, or aim options are included.
+        </p>
+        <p>
+          Cloud DMA, HWID, and UGC use the League of Legends checkout—see the{' '}
+          <a href="/products/league-cheats/details/">product details hub</a> and the{' '}
+          <a href="/blog/external/">external &amp; cloud DMA guide</a>. Combat tuning without new product URLs:{' '}
+          <a href="/blog/map-overlay/">2D radar &amp; map overlay</a>,{' '}
+          <a href="/blog/loot/">loot radar</a>, and{' '}
+          <a href="/blog/recoil/">no strike timing &amp; strike timing control</a>.
+        </p>
+      </Prose>
+
+      <div class="mt-10 rounded-lg border border-border" tabindex="0" aria-label="Utility comparison">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Utility</TableHead>
+              <TableHead>Best for</TableHead>
+              <TableHead>Product page</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {utilities.map((product) => (
+              <TableRow>
+                <TableCell class="font-medium">{product.title}</TableCell>
+                <TableCell class="text-muted-foreground">{utilityUseCases[product.slug] ?? product.desc}</TableCell>
+                <TableCell>
+                  <a href={productPath(product.slug)} class="text-primary hover:underline">
+                    View {product.category ?? 'details'}
+                  </a>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+
+      <ul class="mt-10 space-y-4">
+        {utilities.map((product) => {
+          const buyLink = externalLinkProps(product.buyUrl);
+          return (
+          <li>
+            <Card>
+              <CardHeader>
+                <CardTitle class="text-lg normal-case">
+                  <a href={productPath(product.slug)} class="hover:text-primary">{product.title}</a>
+                </CardTitle>
+              </CardHeader>
+              <CardContent class="space-y-3 text-sm text-muted-foreground">
+                <p>{product.desc}</p>
+                <p>
+                  <strong class="text-foreground">Includes:</strong>{' '}
+                  {product.features.slice(0, 4).join(' · ')}
+                  {product.more > 0 ? ` · +${product.more} more` : ''}
+                </p>
+                <Button as="a" href={product.buyUrl} variant="primary" size="sm" {...buyLink}>
+                  Get access
+                </Button>
+              </CardContent>
+            </Card>
+          </li>
+          );
+        })}
+      </ul>
+
+      <div class="mt-10 flex flex-wrap gap-3">
+        <Button as="a" href={productHub.path} variant="outline">Back to products</Button>
+      </div>
+
+      <SeoRelatedLinks title="Shop league cheats & utilities" />
+    </div>
+  </section>
+</BaseLayout>

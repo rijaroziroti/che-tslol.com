@@ -1,0 +1,29 @@
+---
+/**
+ * Centered page H1 + optional accent and description (not used on homepage hero).
+ */
+interface Props {
+  h1: string;
+  description?: string;
+  accent?: string;
+  eyebrow?: string;
+  h1Id?: string;
+  class?: string;
+}
+
+const { h1, description, accent, eyebrow, h1Id, class: className } = Astro.props;
+---
+
+<header class:list={['page-intro section-header section-header--center section-header--wide', className]}>
+  {eyebrow ? <p class="section-header__eyebrow">{eyebrow}</p> : null}
+  <h1 id={h1Id} class="section-header__title">{h1}</h1>
+  {
+    accent ? (
+      <h2 class="page-intro__accent text-xl font-semibold normal-case tracking-tight text-primary md:text-2xl">
+        {accent}
+      </h2>
+    ) : null
+  }
+  {description ? <p class="section-header__subtitle">{description}</p> : null}
+  <slot name="description" />
+</header>

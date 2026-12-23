@@ -1,0 +1,50 @@
+---
+import Icon from './icons/Icon.astro';
+import type { IconName } from './icons/types';
+import { externalLinkProps } from '../utils/externalLink';
+
+interface Props {
+  href: string;
+  /** default label (also used when slot is empty). */
+  label?: string;
+  /** Text shown in the expanding panel on hover. */
+  revealText?: string;
+  variant?: 'primary' | 'secondary';
+  class?: string;
+  ariaLabel?: string;
+  icon?: IconName;
+}
+
+const {
+  href,
+  label,
+  revealText,
+  variant = 'primary',
+  class: className,
+  ariaLabel,
+  icon = 'arrowRight',
+} = Astro.props;
+
+const outbound = externalLinkProps(href);
+---
+
+<a
+  href={href}
+  class:list={['slide-reveal-btn', `slide-reveal-btn--${variant}`, className]}
+  aria-label={ariaLabel ?? label}
+  {...outbound}
+>
+  <span class="slide-reveal-btn__icon" aria-hidden="true">
+    {
+      revealText ? (
+        <span class="slide-reveal-btn__reveal">{revealText}</span>
+      ) : (
+        <Icon name={icon} size={18} class="slide-reveal-btn__svg" />
+      )
+    }
+  </span>
+  <span class="slide-reveal-btn__text">
+    {label}
+    <slot />
+  </span>
+</a>

@@ -1,0 +1,79 @@
+---
+import {
+  DEFAULT_IMAGE_WIDTHS,
+  defaultWebpSrc,
+  isLocalRaster,
+  responsiveSrcSet,
+} from '../utils/responsiveImage';
+
+interface Props {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  loading?: 'lazy' | 'eager';
+  decoding?: 'sync' | 'async' | 'auto';
+  fetchPriority?: 'high' | 'low' | 'auto';
+  sizes?: string;
+  widths?: readonly number[];
+  class?: string;
+  desktopOnly?: boolean;
+  draggable?: boolean;
+}
+
+const {
+  src,
+  alt,
+  width,
+  height,
+  loading = 'lazy',
+  decoding = 'async',
+  fetchPriority,
+  sizes = '(min-width: 1024px) 640px, 100vw',
+  widths = DEFAULT_IMAGE_WIDTHS,
+  class: className,
+  desktopOnly = false,
+  draggable = false,
+} = Astro.props;
+
+const isRaster = isLocalRaster(src);
+const srcSet = responsiveSrcSet(src, widths);
+const imgSrc = desktopOnly
+  ? 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
+  : defaultWebpSrc(src, widths);
+const pictureSizes = desktopOnly ? '(min-width: 1024px) 490px, 1px' : sizes;
+const pictureMedia = desktopOnly ? '(min-width: 1024px)' : undefined;
+---
+
+{
+  isRaster ? (
+    <picture>
+      <source type="image/webp" srcset={srcSet} sizes={pictureSizes} media={pictureMedia} />
+      <img
+        src={imgSrc}
+        srcset={desktopOnly ? undefined : srcSet}
+        alt={alt}
+        width={width}
+        height={height}
+        loading={loading}
+        decoding={decoding}
+        fetchpriority={fetchPriority}
+        sizes={pictureSizes}
+        class={className}
+        draggable={draggable ? undefined : false}
+      />
+    </picture>
+  ) : (
+    <img
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      loading={loading}
+      decoding={decoding}
+      fetchpriority={fetchPriority}
+      class={className}
+      draggable={draggable ? undefined : false}
+    />
+  )
+}

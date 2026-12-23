@@ -1,0 +1,106 @@
+---
+import '../styles/product-cheat-page.css';
+import Icon from './icons/Icon.astro';
+import type { IconName } from './icons/types';
+import { Button } from '@/components/starwind/button';
+import { externalLinkProps } from '../utils/externalLink';
+import { ROUTES, withTrailingSlash } from '../utils/path';
+
+interface Props {
+  title: string;
+  href: string;
+  buyUrl: string;
+  desc?: string;
+  eyebrow?: string;
+  buyLabel?: string;
+  viewLabel?: string;
+  accent?: 'popular' | 'utility';
+  class?: string;
+}
+
+const {
+  title,
+  href,
+  buyUrl,
+  desc,
+  eyebrow,
+  buyLabel = 'Get access',
+  viewLabel = 'Details',
+  accent,
+  class: className,
+} = Astro.props;
+
+const checkoutHref =
+  buyUrl.startsWith('/go/') ? withTrailingSlash(buyUrl) : buyUrl;
+const buyLink = externalLinkProps(checkoutHref);
+const detailsPath = href.startsWith('/go/')
+  ? ROUTES.products
+  : withTrailingSlash(href.startsWith('http') ? href : href);
+
+const eyebrowIconMap: Record<string, IconName> = {
+  Awareness: 'featureEsp',
+  'Aim assist': 'featureaimbot',
+  Cosmetics: 'featureUtilitySuite',
+  'System utility': 'toolkitSpoofers',
+  'Account recovery': 'shieldCheck',
+  'Hardware bridge': 'externalSuite',
+};
+
+const badgeIcon = eyebrow ? (eyebrowIconMap[eyebrow] ?? 'layers') : 'layers';
+---
+
+<article
+  class:list={[
+    'catalog-card card-lift-hover group',
+    accent === 'popular' && 'catalog-card--popular',
+    accent === 'utility' && 'catalog-card--utility',
+    className,
+  ]}
+>
+  <div class="catalog-card__top">
+    {
+      eyebrow && (
+        <div class="catalog-card__meta">
+          <div class="catalog-card__meta-start">
+            <span class="catalog-card__badge">
+              <Icon name={badgeIcon} size={14} aria-hidden="true" />
+              {eyebrow}
+            </span>
+            {accent === 'popular' && (
+              <span class="catalog-card__chip">
+                <Icon name="zap" size={12} aria-hidden="true" />
+                Popular
+              </span>
+            )}
+          </div>
+          <a href={detailsPath} class="catalog-card__corner" aria-label={`${title} details`}>
+            <Icon name="arrowUpRight" size={15} aria-hidden="true" />
+          </a>
+        </div>
+      )
+    }
+    <h3 class="catalog-card__title">
+      <a href={detailsPath} class="catalog-card__title-link">{title}</a>
+    </h3>
+    {desc && <p class="catalog-card__desc">{desc}</p>}
+  </div>
+
+  <div class="catalog-card__footer">
+    <Button
+      as="a"
+      href={checkoutHref}
+      variant="primary"
+      size="sm"
+      class="catalog-card__buy"
+      aria-label={buyLabel}
+      {...buyLink}
+    >
+      <span>{buyLabel}</span>
+      <Icon name="arrowRight" size={16} class="shrink-0" />
+    </Button>
+    <a href={detailsPath} class="catalog-card__details">
+      {viewLabel}
+      <Icon name="arrowRight" size={13} class="shrink-0 opacity-60" />
+    </a>
+  </div>
+</article>

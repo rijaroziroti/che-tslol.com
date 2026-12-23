@@ -1,0 +1,62 @@
+---
+import type { ProductFeatureFlipCard } from '../../data/productFeatureFlipCards';
+import Icon from '../icons/Icon.astro';
+import ProductFeatureFlipHud from './ProductFeatureFlipHud.astro';
+
+interface Props {
+  card: ProductFeatureFlipCard;
+}
+
+const { card } = Astro.props;
+---
+
+<article
+  class="pfc-card"
+  tabindex={0}
+  aria-label={`${card.num} ${card.title}. Hover or focus to flip for the module preview.`}
+>
+  <div class="pfc-card__inner">
+    <div class="pfc-face pfc-face--front">
+      <header class="pfc-head">
+        <span class="pfc-head__icon" aria-hidden="true">
+          <Icon name={card.icon} size={20} strokeWidth={1.65} />
+        </span>
+        <h3 class="pfc-head__title">
+          <span class="pfc-head__num">{card.num}</span>
+          {card.title}
+        </h3>
+      </header>
+      <ul class="pfc-bullets">
+        {card.bullets.map((b) => (
+          <li class="pfc-bullets__item">
+            <p class="pfc-bullets__title">{b.title}</p>
+            <p class="pfc-bullets__desc">{b.desc}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="pfc-face pfc-face--back">
+      <header class="pfc-head">
+        <span class="pfc-head__icon" aria-hidden="true">
+          <Icon name={card.icon} size={20} strokeWidth={1.65} />
+        </span>
+        <p class="pfc-head__title">
+          <span class="pfc-head__num">{card.num}</span>
+          {card.title}
+        </p>
+      </header>
+      <div class="pfc-back-stack">
+        <ProductFeatureFlipHud kind={card.viz} />
+        <ul class="pfc-bullets pfc-bullets--back">
+          {card.bullets.map((b) => (
+            <li class="pfc-bullets__item">
+              <p class="pfc-bullets__title">{b.title}</p>
+              <p class="pfc-bullets__desc">{b.desc}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</article>

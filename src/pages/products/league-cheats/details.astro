@@ -1,0 +1,177 @@
+---
+import '../../../styles/product-details-checkout.css';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import SiteFaqSection from '../../../components/SiteFaqSection.astro';
+import Icon from '../../../components/icons/Icon.astro';
+import { Button } from '@/components/starwind/button';
+import { resolvePageSeo } from '../../../config/seo';
+import { getPageH1, getPageH2 } from '../../../config/pageSeo';
+import { breadcrumbSchema, faqPageSchema, webPageSchema } from '../../../utils/schema';
+import { checkoutPath } from '../../../config/checkout';
+import { externalLinkProps } from '../../../utils/externalLink';
+import { productHub } from '../../../data/products';
+import { getProductFaqs } from '../../../data/faq';
+import {
+  leagueCheckoutDeliverySteps,
+  leagueCheckoutIncludedFeatures,
+} from '../../../data/leagueCheckoutDetails';
+import { LIVE_STATUS_OVERALL, STATUS_LABEL } from '../../../config/status';
+import { t } from '../../../i18n';
+import { LEAGUE_IMAGE_URLS } from '../../../data/leagueImageUrls';
+
+const pagePath = `${productHub.path}details/`;
+const seo = resolvePageSeo(pagePath);
+const pageH1 = getPageH1(pagePath) ?? 'League of Legends Cheats Price & Checkout';
+const pageH2 = getPageH2(pagePath) ?? 'Features, status & delivery';
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Product details', path: pagePath },
+];
+const buyUrl = checkoutPath('league');
+const buyLink = externalLinkProps(buyUrl);
+const faqs = getProductFaqs('pro', 'tier');
+const statusLabel = STATUS_LABEL[LIVE_STATUS_OVERALL];
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  jsonLd={[
+    webPageSchema({ name: seo.title, description: seo.description, url: pagePath }),
+    breadcrumbSchema(breadcrumbs),
+    faqPageSchema(faqs),
+  ]}
+>
+  <article class="product-details-checkout border-b border-border py-8 md:py-12">
+    <div class="mx-auto max-w-6xl px-5">
+      <Breadcrumbs items={breadcrumbs} />
+
+      <div class="product-details-checkout__layout mt-8 md:mt-10">
+        <div class="product-details-checkout__main">
+          <div class="product-details-checkout__badges">
+            <span class="product-details-checkout__badge product-details-checkout__badge--accent">
+              Check status
+            </span>
+            <span class="product-details-checkout__badge">League of Legends · Windows PC</span>
+            <span class="product-details-checkout__badge">cheatslol.com</span>
+          </div>
+
+          <h1 class="text-3xl font-bold tracking-tight md:text-4xl">{pageH1}</h1>
+          <p class="text-xl font-semibold text-primary md:text-2xl">{pageH2}</p>
+          <p class="product-details-checkout__lead">
+            {t.hero.subtitle}
+          </p>
+
+          <section class="product-details-checkout__section" aria-labelledby="included-features-title">
+            <h2 id="included-features-title">Included features</h2>
+            <ul class="product-details-checkout__features">
+              {
+                leagueCheckoutIncludedFeatures.map((row) => (
+                  <li class="product-details-checkout__feature">
+                    <span class="product-details-checkout__check" aria-hidden="true">
+                      <Icon name="check" size={14} />
+                    </span>
+                    <div>
+                      <h3>{row.title}</h3>
+                      <p>{row.description}</p>
+                    </div>
+                  </li>
+                ))
+              }
+            </ul>
+          </section>
+
+          <section class="product-details-checkout__section" aria-labelledby="league-status-title">
+            <h2 id="league-status-title">League of Legends patches &amp; loader status</h2>
+            <p>
+              League of Legends team ships hotfixes often—offsets move and stale loaders get flagged. We mirror that rhythm on
+              the status page: when the banner says Updating or Offline, do not inject. Renew or launch only when Lite or
+              Pro shows Online and Discord #status confirms a compatible build, so you are not paying for a dead loader after
+              a patch.
+            </p>
+            <p>
+              <a href="/status/" class="text-primary hover:underline">Open status page ({statusLabel})</a>
+              {' '}
+              before every session.
+            </p>
+          </section>
+
+          <section class="product-details-checkout__section" aria-labelledby="checkout-delivery-title">
+            <h2 id="checkout-delivery-title">Checkout and delivery</h2>
+            <ol class="product-details-checkout__steps">
+              {leagueCheckoutDeliverySteps.map((step) => (
+                <li>{step}</li>
+              ))}
+            </ol>
+            <p>
+              Player ESP, Aim assist, Map Overlay, and Radar share the same Lite/Pro checkout. HWID Spoofer, UGC, Skin
+              Changer, and Cloud DMA are listed on the same League of Legends checkout, with details on the{' '}
+              <a href={productHub.path} class="text-primary hover:underline">products hub</a>.
+            </p>
+            <p>
+              Comparing League of Legends cheats price or a one-day, seven-day, or thirty-day key? Confirm the actual price,
+              license period, delivery time, and refund terms at the partner checkout before paying. This page does
+              not promise a specific plan length or price.
+            </p>
+            <p>
+              Check the current setup guide or ask support whether controller input or a USB device is required for
+              the product you select. Requirements can differ between a PC loader and a DMA setup.
+            </p>
+          </section>
+        </div>
+
+        <aside class="product-details-checkout__aside" aria-label="Purchase card">
+          <div class="product-details-checkout__sticky">
+            <div class="product-details-checkout__card">
+              <img
+                class="product-details-checkout__card-img"
+                src={LEAGUE_IMAGE_URLS[3]}
+                alt="League of Legends champions pushing mid lane"
+                width={640}
+                height={400}
+                loading="eager"
+                decoding="async"
+              />
+              <div class="product-details-checkout__card-body">
+                <div class="product-details-checkout__card-head">
+                  <img
+                    class="product-details-checkout__card-logo"
+                    src="/shared-logo.png"
+                    alt=""
+                    width={44}
+                    height={44}
+                    loading="lazy"
+                    decoding="async"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p class="product-details-checkout__card-title">League of Legends Cheats</p>
+                    <p class="product-details-checkout__card-meta">
+                      Lite &amp; Pro · Status {statusLabel}
+                    </p>
+                  </div>
+                </div>
+                <Button
+                  as="a"
+                  href={buyUrl}
+                  variant="primary"
+                  class="product-details-checkout__buy"
+                  {...buyLink}
+                >
+                  Buy League of Legends Cheats
+                  <Icon name="arrowRight" size={17} />
+                </Button>
+                <p class="product-details-checkout__card-foot">
+                  Confirm delivery terms and loader status first
+                </p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </article>
+
+  <SiteFaqSection id="faq" items={faqs} titleId="product-details-faq" class="border-t border-border bg-background" />
+</BaseLayout>

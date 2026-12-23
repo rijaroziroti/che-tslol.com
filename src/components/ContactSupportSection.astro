@@ -1,0 +1,101 @@
+---
+import '../styles/support-section.css';
+import { t } from '../i18n';
+import Icon from './icons/Icon.astro';
+import type { IconName } from './icons/types';
+import { Button } from '@/components/starwind/button';
+import SplitPageTitle from './SplitPageTitle.astro';
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/starwind/card';
+
+interface Props {
+  titleId?: string;
+  showTicketTips?: boolean;
+  class?: string;
+  titleMain?: string;
+  titleAccent?: string;
+}
+
+const {
+  titleId = 'support-title',
+  showTicketTips = false,
+  class: className,
+  titleMain,
+  titleAccent,
+} = Astro.props;
+const c = t.support;
+const h1Main = titleMain ?? c.title;
+const h1Accent = titleAccent ?? c.titleAccent;
+---
+
+<section
+  id="support"
+  class:list={['support-section border-y border-border bg-muted/20 py-16 md:py-24', className]}
+  aria-labelledby={titleId}
+>
+  <div class="support-section__inner mx-auto max-w-6xl px-5">
+    <header class="section-header section-header--wide section-header--center support-section__header">
+      <p class="section-header__eyebrow">{c.eyebrow}</p>
+      <SplitPageTitle
+        h1Id={titleId}
+        main={h1Main}
+        accent={h1Accent}
+        h1Class="section-header__title"
+      />
+      <p class="section-header__subtitle">{c.subtitle}</p>
+    </header>
+
+    <ul class="support-section__cards">
+      {
+        c.channels.map((channel) => (
+          <li>
+            <Card class="group flex h-full flex-col transition-shadow hover:shadow-md">
+              <CardHeader class="space-y-3">
+                <div class="flex size-10 items-center justify-center rounded-lg bg-primary/10">
+                  <Icon name={channel.icon as IconName} size={22} class="support-section__icon" />
+                </div>
+                <CardTitle class="text-lg normal-case">{channel.title}</CardTitle>
+              </CardHeader>
+              <CardContent class="flex-1">
+                <p class="text-sm leading-relaxed text-muted-foreground">{channel.desc}</p>
+              </CardContent>
+              <CardFooter>
+                <Button
+                  as="a"
+                  href={channel.href}
+                  variant="outline"
+                  size="sm"
+                  class="w-full"
+                >
+                  {channel.linkLabel}
+                  <Icon name="arrowRight" size={17} />
+                </Button>
+              </CardFooter>
+            </Card>
+          </li>
+        ))
+      }
+    </ul>
+
+    {
+      showTicketTips && (
+        <div class="support-section__tips">
+          <h3 class="support-section__tips-title">{c.ticketTitle}</h3>
+          <ul class="support-section__tips-list">
+            {c.ticketItems.map((item) => (
+              <li class="support-section__tips-item">
+                <p class="support-section__tips-item-title">{item.title}</p>
+                <p class="support-section__tips-item-desc">{item.desc}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </div>
+</section>

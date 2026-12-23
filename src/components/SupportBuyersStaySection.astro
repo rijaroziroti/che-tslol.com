@@ -1,0 +1,66 @@
+---
+import '../styles/support-buyers-stay.css';
+import Icon from './icons/Icon.astro';
+import type { IconName } from './icons/types';
+
+const cards: {
+  icon: IconName;
+  label: string;
+  title: string;
+  desc: string;
+}[] = [
+  {
+    icon: 'package',
+    label: 'Instant portal',
+    title: 'Worldwide delivery',
+    desc: 'Digital checkout unlocks the buyer portal in every region. No physical shipment—grab the loader when payment clears.',
+  },
+  {
+    icon: 'shield',
+    label: 'Status-checked builds',
+    title: 'Secure & reliable',
+    desc: 'We post loader status after league and Windows PC anti-cheat updates. Run modules only when the support confirms availability on your tier.',
+  },
+  {
+    icon: 'clock',
+    label: '< 24h on patch days',
+    title: '24/7 ticket help',
+    desc: 'Real staff for loader, HWID, and checkout tickets. Include order ID, Windows build, and screenshots when you write in.',
+  },
+];
+---
+
+<section class="support-buyers-stay py-14 md:py-20" aria-labelledby="support-buyers-stay-title">
+  <div class="mx-auto max-w-6xl px-5">
+    <header class="support-buyers-stay__header">
+      <span class="support-buyers-stay__header-icon" aria-hidden="true">
+        <Icon name="shieldCheck" size={22} />
+      </span>
+      <h2 id="support-buyers-stay-title" class="support-buyers-stay__title">
+        Why our buyers stay
+      </h2>
+    </header>
+
+    <ul class="support-buyers-stay__grid">
+      {
+        cards.map((card) => (
+          <li class="support-buyers-stay__item">
+            <article class="support-buyers-stay__card card-lift-hover">
+              <Icon name={card.icon} size={22} class="support-buyers-stay__icon" aria-hidden="true" />
+              <p class="support-buyers-stay__label">{card.label}</p>
+              <h3 class="support-buyers-stay__card-title">{card.title}</h3>
+              <p class="support-buyers-stay__card-desc">{card.desc}</p>
+            </article>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="support-buyers-stay__foot" role="note">
+      <p class="support-buyers-stay__foot-main">
+        Player ESP, Aim assist, Map Overlay, and Radar are available through the same checkout. HWID Spoofer, UGC, Skin
+        Changer, and Cloud DMA are separate products, each requiring a separate purchase.
+      </p>
+    </div>
+  </div>
+</section>

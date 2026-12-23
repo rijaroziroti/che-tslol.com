@@ -1,0 +1,21 @@
+{
+  "label": "regressed-after",
+  "mobile": {
+    "performance": 94,
+    "seo": 100,
+    "fcp": "1.7 s",
+    "lcp": "2.3 s",
+    "si": "1.9 s",
+    "tbt": "180 ms",
+    "cls": "0"
+  },
+  "desktop": {
+    "performance": 100,
+    "seo": 100,
+    "fcp": "0.4 s",
+    "lcp": "0.5 s",
+    "si": "0.9 s",
+    "tbt": "40 ms",
+    "cls": "0"
+  }
+}

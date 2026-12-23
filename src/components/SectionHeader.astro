@@ -1,0 +1,56 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  /** Purple accent line shown as h2 below the main title (when headingLevel is h1). */
+  titleAccent?: string;
+  desc?: string;
+  titleId?: string;
+  centered?: boolean;
+  wide?: boolean;
+  /** default h2 so pages keep a single H1 (set headingLevel="h1" only for the page title). */
+  headingLevel?: 'h1' | 'h2';
+}
+
+const {
+  eyebrow,
+  title,
+  titleAccent,
+  desc,
+  titleId,
+  centered = false,
+  wide = false,
+  headingLevel = 'h2',
+} = Astro.props;
+const HeadingTag = headingLevel;
+const accentTag = headingLevel === 'h1' ? 'h2' : 'p';
+const AccentTag = accentTag;
+---
+
+<header
+  class:list={[
+    'section-header space-y-0',
+    wide && 'section-header--wide',
+    centered && 'section-header--center',
+  ]}
+>
+  <p class="section-header__eyebrow">{eyebrow}</p>
+  <div class="space-y-1.5">
+    <HeadingTag id={titleId} class="section-header__title">{title}</HeadingTag>
+  {
+    titleAccent ? (
+      <AccentTag
+        class:list={[
+          'font-semibold tracking-tight text-primary',
+          headingLevel === 'h1'
+            ? 'text-xl md:text-2xl'
+            : 'section-header__subtitle text-base md:text-lg',
+        ]}
+      >
+        {titleAccent}
+      </AccentTag>
+    ) : null
+  }
+  </div>
+  {desc ? <p class="section-header__subtitle">{desc}</p> : null}
+</header>

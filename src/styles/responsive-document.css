@@ -1,0 +1,68 @@
+/* Inlined in BaseLayout <style> — phone / tablet / desktop breakpoints for document layout. */
+
+/* Metric-compatible heading fallback while Rajdhani loads (cuts heading CLS). */
+@font-face {
+  font-family: 'Rajdhani Fallback';
+  src: local('Segoe UI Semibold'), local('Arial');
+  size-adjust: 94%;
+  ascent-override: 92%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --font-heading-fallback: 'Rajdhani Fallback', ui-sans-serif, system-ui, sans-serif;
+}
+
+@media (max-width: 639px) {
+  [data-hero-embla-wrap] {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  [data-hero-embla-wrap] [data-sw-carousel-viewport] {
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  #main-content {
+    overflow-x: clip;
+  }
+
+  .section-shell {
+    padding-inline: 1rem;
+  }
+
+  .skip-link {
+    max-width: calc(100vw - 1.5rem);
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .section-shell {
+    padding-inline: 1.25rem;
+  }
+
+  .section-header__subtitle {
+    font-size: 0.9375rem;
+  }
+}
+
+@media (min-width: 768px) {
+  #main-content > :first-child:not(#hero) {
+    padding-top: var(--floating-nav-clearance);
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-header--wide .section-header__subtitle {
+    max-width: 48rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

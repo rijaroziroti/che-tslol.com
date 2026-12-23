@@ -1,0 +1,130 @@
+---
+import '../styles/live-status.css';
+import { t } from '../i18n';
+import { getPageH1, getPageH2 } from '../config/pageSeo';
+import { compatibilityIcons, heroStatIcons, heroStatusPills } from '../data/sectionIcons';
+import { heroGameplayImages } from '../data/heroGameplayImages';
+import Icon from './icons/Icon.astro';
+import ImageSlider from './ImageSlider.astro';
+import SlideRevealButton from './SlideRevealButton.astro';
+import { Badge } from '@/components/starwind/badge';
+import { ROUTES } from '../utils/path';
+
+const h = t.hero;
+const heroH1 = getPageH1('/') ?? h.title;
+const heroH2 = getPageH2('/') ?? h.heading;
+
+const heroMarqueePills = [
+  ...heroStatusPills,
+  ...t.compatibility.items.map((label, i) => ({
+    label,
+    icon: compatibilityIcons[i] ?? 'check',
+  })),
+];
+
+const heroSlides = heroGameplayImages.map((img) => ({
+  src: img.src,
+  alt: img.alt,
+  caption: img.caption,
+  captionDesc: img.captionDesc,
+}));
+---
+
+<section
+  id="hero"
+  class="relative overflow-hidden border-b border-border"
+  aria-labelledby="hero-title"
+>
+  <div class="hero-glow pointer-events-none absolute inset-0" aria-hidden="true" />
+
+  <div class="relative mx-auto flex max-w-6xl flex-col justify-center px-5">
+    <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+      <div class="w-full max-w-xl space-y-6 text-left md:space-y-7 lg:max-w-2xl">
+        <a href={ROUTES.status} class="hero-status-link" aria-label="Open status page for league cheats">
+          Check live status · Online
+        </a>
+        <p class="sr-only">{h.eyebrow}</p>
+
+        <div class="space-y-0.5 md:space-y-1">
+          <h1
+            id="hero-title"
+            class="text-3xl font-bold normal-case leading-tight tracking-tight text-white md:text-4xl lg:text-5xl"
+          >
+            <span class="block">{heroH1}</span>
+            <span class="mt-0.5 block text-xl font-semibold leading-snug tracking-tight text-primary md:mt-1 md:text-2xl lg:text-3xl">{heroH2}</span>
+          </h1>
+        </div>
+
+        <p class="max-w-xl text-sm leading-relaxed text-neutral-900 dark:text-neutral-300 md:text-base">
+          {h.subtitle}
+        </p>
+
+        <div class="hero-cta-row flex flex-wrap items-center justify-start gap-3 sm:gap-4">
+          <SlideRevealButton
+            href={h.ctaPrimaryHref}
+            label={h.ctaPrimary}
+            revealText={h.ctaDiscord}
+            variant="primary"
+            class="slide-reveal-btn--lg"
+            ariaLabel={h.ctaPrimary}
+          />
+          <div class="hero-cta-links">
+            <a href={ROUTES.blog} class="hero-cta-links__compare">
+              Compare guides
+              <Icon name="arrowRight" size={15} class="shrink-0" aria-hidden="true" />
+            </a>
+            <a href="/products/league-cheats/details/" class="hero-cta-links__guide">Product details</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mx-auto flex w-full max-w-xl flex-col items-center gap-5 lg:mx-0 lg:max-w-none lg:items-end">
+        <ImageSlider
+          id="hero-gameplay-slider"
+          variant="hero"
+          showNavArrows
+          images={heroSlides}
+        />
+        <div class="grid w-full grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-4 lg:grid-cols-2">
+          {h.metrics.map((m, i) => (
+            <div class="flex min-w-0 items-center gap-3 rounded-xl border border-border/80 bg-card/70 px-3 py-3 shadow-sm shadow-black/10 transition-colors hover:border-primary/40">
+              <span
+                class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/15 ring-1 ring-inset ring-primary/25"
+                aria-hidden="true"
+              >
+                <Icon name={heroStatIcons[i] ?? 'check'} size={18} />
+              </span>
+              <div class="min-w-0">
+                <p class="font-[family-name:var(--font-heading)] text-base font-bold leading-none tracking-tight text-foreground">{m.strong}</p>
+                <p class="mt-1 text-xs leading-tight text-muted-foreground">{m.label}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-status-marquee relative mt-10 md:mt-12 lg:mt-14" aria-label="Features and platform support">
+      <div class="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-background to-transparent" aria-hidden="true" />
+      <div class="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-background to-transparent" aria-hidden="true" />
+      <div class="hero-status-marquee-track flex w-max gap-2">
+        {[...heroMarqueePills, ...heroMarqueePills].map((pill) =>
+          pill.label === 'status page' ? (
+            <a
+              href={ROUTES.status}
+              class="inline-flex shrink-0 items-center gap-1 rounded-full border border-border bg-background py-0.5 pl-1.5 pr-2.5 text-xs font-medium whitespace-nowrap transition-colors hover:border-primary/50"
+            >
+              <Icon name={pill.icon} size={13} />
+              {pill.label}
+            </a>
+          ) : (
+            <Badge variant="outline" class="group/badge shrink-0 gap-1 py-0.5 pl-1.5 pr-2.5 text-xs whitespace-nowrap">
+              <Icon name={pill.icon} size={13} />
+              {pill.label}
+            </Badge>
+          ),
+        )}
+      </div>
+    </div>
+  </div>
+</section>

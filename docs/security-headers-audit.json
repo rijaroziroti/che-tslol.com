@@ -1,0 +1,48 @@
+{
+  "url": "http://localhost:3000/",
+  "status": 200,
+  "checks": [
+    {
+      "id": "strict-transport-security",
+      "label": "HSTS",
+      "ok": false,
+      "optional": false,
+      "value": null
+    },
+    {
+      "id": "x-content-type-options",
+      "label": "X-Content-Type-Options",
+      "ok": false,
+      "optional": false,
+      "value": null
+    },
+    {
+      "id": "referrer-policy",
+      "label": "Referrer-Policy",
+      "ok": false,
+      "optional": false,
+      "value": null
+    },
+    {
+      "id": "x-frame-options",
+      "label": "X-Frame-Options",
+      "ok": false,
+      "optional": false,
+      "value": null
+    },
+    {
+      "id": "permissions-policy",
+      "label": "Permissions-Policy",
+      "ok": false,
+      "optional": false,
+      "value": null
+    },
+    {
+      "id": "content-security-policy",
+      "label": "CSP",
+      "ok": true,
+      "optional": true,
+      "value": null
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+name: Deploy to Cloudflare
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install
+        run: npm ci
+      - name: Build (IndexNow when INDEXNOW_KEY secret is set)
+        env:
+          INDEXNOW_KEY: ${{ vars.PRODUCTION_DOMAIN_READY == 'true' && secrets.INDEXNOW_KEY || '' }}
+          INDEXNOW_HOST: cheatslol.com
+        run: npm run build
+      - name: Deploy Worker
+        if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy
+      - name: Deploy skipped (Cloudflare secrets not configured)
+        if: ${{ secrets.CLOUDFLARE_API_TOKEN == '' || secrets.CLOUDFLARE_ACCOUNT_ID == '' }}
+        run: |
+          echo "Skipping wrangler deploy — add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repo secrets (see docs/DEPLOY.md)."
+      - name: Verify IndexNow artifacts (when secret set)
+        env:
+          INDEXNOW_KEY: ${{ vars.PRODUCTION_DOMAIN_READY == 'true' && secrets.INDEXNOW_KEY || '' }}
+        run: node scripts/verify-indexnow-ci.mjs
+      - name: Verify temporary Workers preview URL
+        if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' && vars.WORKERS_PREVIEW_URL != '' }}
+        run: node scripts/verify-live.mjs "${{ vars.WORKERS_PREVIEW_URL }}"
+      - name: Live post-deploy audits (after custom domain is connected)
+        if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' && vars.PRODUCTION_DOMAIN_READY == 'true' }}
+        env:
+          PAGESPEED_API_KEY: ${{ secrets.PAGESPEED_API_KEY }}
+        run: node scripts/audit-post-deploy.mjs https://cheatslol.com

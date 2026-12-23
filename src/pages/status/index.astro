@@ -1,0 +1,95 @@
+---
+import '../../styles/live-status.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { resolvePageSeo } from '../../config/seo';
+import { getPageH1 } from '../../config/pageSeo';
+import { breadcrumbSchema, webPageSchema } from '../../utils/schema';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/icons/Icon.astro';
+import {
+  LIVE_STATUS_HEADLINE,
+  LIVE_STATUS_OVERALL,
+  LIVE_STATUS_PRODUCTS,
+  STATUS_LABEL,
+} from '../../config/status';
+import { ROUTES } from '../../utils/path';
+import { Button } from '@/components/starwind/button';
+import { getReviewStats } from '../../data/reviews';
+
+const seo = resolvePageSeo('/status/');
+const pageH1 = getPageH1('/status/') ?? 'status page';
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'status page', path: '/status/' },
+];
+const overallLabel = STATUS_LABEL[LIVE_STATUS_OVERALL];
+const reviewCount = getReviewStats().verified;
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  jsonLd={[
+    webPageSchema({ name: pageH1, description: seo.description, url: '/status/' }),
+    breadcrumbSchema(breadcrumbs),
+  ]}
+>
+  <div class="live-status-page">
+    <section class="live-status-operator border-b border-border">
+      <div class="mx-auto max-w-xl px-5 pb-12 pt-8 text-center md:pt-10">
+        <div class="flex justify-center">
+          <Breadcrumbs items={breadcrumbs} />
+        </div>
+
+        <header class="page-intro mt-6 space-y-3">
+          <div class="live-status-overall mx-auto w-fit" data-level={LIVE_STATUS_OVERALL}>
+            <span class="live-marker" data-level={LIVE_STATUS_OVERALL} aria-hidden="true"></span>
+            {overallLabel}
+          </div>
+          <h1 class="section-header__title">{pageH1}</h1>
+          <p class="section-header__subtitle">{LIVE_STATUS_HEADLINE}</p>
+          <p class="live-status-checked text-sm text-muted-foreground">Status updated manually</p>
+          <p class="text-sm text-muted-foreground">
+            Buyer feedback: <a href="/reviews/" class="font-medium text-primary hover:underline">{reviewCount} verified reviews</a> on Lite, Pro, and utilities.
+          </p>
+        </header>
+
+        <div class="live-status-grid" role="list">
+          {
+            LIVE_STATUS_PRODUCTS.map((row) => (
+              <a class="live-status-row" href={row.href} role="listitem">
+                <div>
+                  <p class="live-status-row__name">{row.name}</p>
+                  <p class="live-status-row__detail">{row.detail}</p>
+                </div>
+                <span class="live-status-badge" data-level={row.status}>
+                  <span class="live-marker" data-level={row.status} aria-hidden="true"></span>
+                  {STATUS_LABEL[row.status]}
+                </span>
+              </a>
+            ))
+          }
+        </div>
+
+        <p class="mt-8 text-sm leading-relaxed text-muted-foreground">
+          Online means the loader matched a recent League of Legends PC build, not risk-free play. After a League of Legends game update,
+          check this status page or Discord before proceeding. Updating means operators are rebuilding; Offline means unavailable.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <Button as="a" href={ROUTES.products} variant="primary" size="sm">
+            Shop products
+            <Icon name="arrowRight" size={15} />
+          </Button>
+          <Button as="a" href="/blog/patch-day/" variant="outline" size="sm">
+            Patch-day checklist
+          </Button>
+          <Button as="a" href={ROUTES.support} variant="outline" size="sm">
+            Support
+          </Button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</BaseLayout>

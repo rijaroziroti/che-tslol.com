@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-12-13T21:45:15.006Z",
+  "liveUrl": "https://buyleaguecheats.com/",
+  "distHome": {
+    "htmlBytes": 234015,
+    "heroPreloadHref": "/images/blog/league-hero-1-320.webp",
+    "mainCssPreload": "/_astro/fonts-deferred.uDJ2D-eD.css",
+    "stylesheetCount": 3,
+    "lcpImgSrc": null
+  },
+  "live": {
+    "ok": false,
+    "error": "fetch failed"
+  },
+  "metrics": {
+    "localLab": {
+      "source": "lighthouse-deploy-ready (127.0.0.1:4173, mobile 4× CPU)",
+      "fcp": "1.7 s",
+      "lcp": "2.3 s",
+      "si": "1.8 s",
+      "tbt": "50 ms",
+      "cls": "0"
+    },
+    "livePsi": null
+  },
+  "analysis": [
+    "Live fetch failed: HTTP — fetch failed"
+  ]
+}

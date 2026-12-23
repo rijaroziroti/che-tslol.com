@@ -1,0 +1,45 @@
+---
+import { TIER_COMPARE_ROWS } from '../data/tierCompare';
+import { ROUTES } from '../utils/path';
+import { Button } from '@/components/starwind/button';
+---
+
+<section
+  class="mx-auto max-w-6xl px-5 py-10"
+  aria-labelledby="tier-compare-title"
+>
+  <div class="rounded-xl border border-border bg-muted/20 p-6 md:p-8">
+    <h2 id="tier-compare-title" class="text-xl font-semibold normal-case text-foreground">
+      Lite vs Pro at a glance
+    </h2>
+    <p class="mt-2 max-w-2xl text-sm text-muted-foreground">
+      Live prices show on each tier page. Check <a href="/status/" class="text-primary hover:underline">loader status</a> before checkout.
+      Full module list: <a href="/blog/features/" class="text-primary hover:underline">features guide</a>.
+    </p>
+    <div class="mt-6 overflow-x-auto">
+      <table class="w-full min-w-[28rem] border-collapse text-left text-sm">
+        <thead>
+          <tr class="border-b border-border">
+            <th class="py-2 pr-4 font-semibold text-foreground">Feature</th>
+            <th class="py-2 px-3 font-semibold text-foreground">Lite</th>
+            <th class="py-2 pl-3 font-semibold text-foreground">Pro</th>
+          </tr>
+        </thead>
+        <tbody>
+          {TIER_COMPARE_ROWS.map((row) => (
+            <tr class="border-b border-border/60">
+              <td class="py-2.5 pr-4 text-muted-foreground">{row.feature}</td>
+              <td class="py-2.5 px-3">{row.lite}</td>
+              <td class="py-2.5 pl-3">{row.pro}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <Button as="a" href={ROUTES.productsLite} variant="outline" size="sm">Lite details</Button>
+      <Button as="a" href={ROUTES.productsPro} variant="primary" size="sm">Pro details</Button>
+      <Button as="a" href="/blog/buy-guide/" variant="ghost" size="sm">Worth subscribing?</Button>
+    </div>
+  </div>
+</section>

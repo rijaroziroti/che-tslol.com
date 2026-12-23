@@ -1,0 +1,75 @@
+---
+import { t } from '../i18n';
+import { checkoutPath } from '../config/checkout';
+import AnimatedThemeSwitch from './AnimatedThemeSwitch.astro';
+import Icon from './icons/Icon.astro';
+import SlideRevealButton from './SlideRevealButton.astro';
+import MobileNavDialog from './MobileNavDialog.astro';
+
+import type { IconName } from './icons/types';
+
+const navIcons: Record<string, IconName> = {
+  Products: 'navProducts',
+  Blog: 'navBlog',
+  Reviews: 'users',
+  Forum: 'messageCircle',
+  Compare: 'layers',
+  FAQ: 'navFaq',
+  Support: 'navSupport',
+};
+
+const purchaseUrl = checkoutPath('league');
+---
+
+<header class="pointer-events-none fixed inset-x-0 top-0 z-50">
+  <div class="flex justify-center px-3 pt-3 sm:px-4 sm:pt-4" data-floating-nav>
+    <div
+      class="pointer-events-auto relative flex h-14 w-full max-w-6xl items-center justify-between gap-3 rounded-2xl border border-border/40 bg-background/35 px-4 text-foreground shadow-md shadow-black/5 backdrop-blur-2xl supports-[backdrop-filter]:bg-background/25 dark:border-white/10 dark:bg-background/20 dark:shadow-black/25 sm:px-5 lg:h-[3.75rem]"
+    >
+    <a href="/" class="nav-brand" aria-label={t.ui.homeAria}>
+      <span class="nav-brand__icon" aria-hidden="true">
+        <img
+          src="/navbar-logo.png"
+          alt=""
+          width="44"
+          height="44"
+          class="nav-brand__mark"
+          decoding="async"
+          aria-hidden="true"
+        />
+      </span>
+      <span class="nav-brand__text" aria-hidden="true">
+        League of Legends <span class="text-primary">Cheats</span>
+      </span>
+    </a>
+
+    <nav class="absolute left-1/2 hidden -translate-x-1/2 items-center gap-6 lg:flex" aria-label="Primary">
+      {t.nav.map((link) => (
+        <a
+          href={link.href}
+          class="nav-link inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+          data-nav-link
+          {...(link.scrollTarget ? { 'data-scroll-target': link.scrollTarget } : {})}
+        >
+          <Icon name={navIcons[link.label] ?? 'navFeatures'} size={16} />
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <div class="hidden items-center sm:flex">
+        <SlideRevealButton href={purchaseUrl} class="hidden lg:inline-flex" ariaLabel={t.ui.checkoutAria}>
+          {t.ui.browseCheats}
+        </SlideRevealButton>
+        <div class="nav-action-divider hidden items-center px-3 lg:flex" aria-hidden="true">
+          <span class="block h-9 w-px bg-border"></span>
+        </div>
+        <AnimatedThemeSwitch size="md" ariaLabel={t.ui.themeLight} class="inline-flex" />
+      </div>
+
+      <MobileNavDialog />
+    </div>
+    </div>
+  </div>
+</header>

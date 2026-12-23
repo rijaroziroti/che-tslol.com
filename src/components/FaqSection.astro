@@ -1,0 +1,142 @@
+---
+import type { SiteFaqItem, FaqTopic } from '../data/faq';
+import SectionHeader from './SectionHeader.astro';
+import Icon from './icons/Icon.astro';
+
+interface Props {
+  items: SiteFaqItem[];
+  eyebrow?: string;
+  title?: string;
+  subtitle?: string;
+  titleId?: string;
+  showFilters?: boolean;
+  filterTopics?: FaqTopic[];
+  centered?: boolean;
+  /** FAQ column alignment (product pages use left) */
+  contentAlign?: 'left' | 'center';
+  id?: string;
+  class?: string;
+}
+
+const {
+  items,
+  eyebrow = 'FAQ',
+  title = 'Straight answers before checkout.',
+  subtitle = 'Compatibility, bans and access—no vague promises.',
+  titleId = 'faq-heading',
+  showFilters = false,
+  filterTopics,
+  centered = false,
+  contentAlign = 'center',
+  id: sectionId,
+  class: className,
+} = Astro.props;
+
+const topicLabels: Record<FaqTopic, string> = {
+  all: 'All',
+  plans: 'Plans',
+  esp: 'ESP / Map overlay',
+  scripts: 'Soft aim',
+  safety: 'Safety',
+  products: 'Products',
+  blog: 'Blog',
+  setup: 'Setup',
+};
+
+const filters = filterTopics ?? (['all', 'plans', 'esp', 'scripts', 'safety', 'products'] as FaqTopic[]);
+---
+
+<section
+  id={sectionId}
+  class:list={['py-16 md:py-24', className]}
+  aria-labelledby={titleId}
+  data-faq-section={showFilters ? '' : undefined}
+>
+  <div class="mx-auto max-w-3xl px-5">
+    <SectionHeader
+      eyebrow={eyebrow}
+      title={title}
+      desc={subtitle}
+      titleId={titleId}
+      headingLevel="h2"
+      centered={centered}
+    />
+
+    {
+      showFilters && (
+        <div
+          class:list={[
+            'mt-8 flex flex-wrap gap-2',
+            contentAlign === 'center' ? 'justify-center' : 'justify-start',
+          ]}
+          data-faq-filters
+        >
+          {filters.map((topic, i) => (
+            <button
+              type="button"
+              class:list={[
+                'faq-filter-chip rounded-full border border-border px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-primary hover:text-foreground',
+                { 'is-active': i === 0 },
+              ]}
+              data-faq-filter={topic}
+            >
+              {topicLabels[topic]}
+            </button>
+          ))}
+        </div>
+      )
+    }
+
+    <div class="mt-8 w-full" data-faq-list>
+      {
+        items.map((faq) => (
+          <details class="faq-disclosure border-b border-border" data-faq-topic={faq.topic}>
+            <summary class="faq-disclosure__summary">
+              <h3 class="m-0 flex flex-1 items-center gap-2 text-left text-base font-medium leading-snug">
+                <Icon name={faq.icon} size={16} class="shrink-0" />
+                <span>{faq.q}</span>
+              </h3>
+              <Icon name="chevronDown" size={18} class="faq-disclosure__chevron shrink-0 opacity-70" aria-hidden="true" />
+            </summary>
+            <div
+              class="faq-disclosure__panel prose prose-sm dark:prose-invert max-w-none pb-4 text-muted-foreground"
+              set:html={faq.aHtml ?? faq.a}
+            />
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-disclosure__summary {
+    display: flex;
+    width: 100%;
+    cursor: pointer;
+    list-style: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-radius: var(--radius-md);
+    padding: 1rem 0;
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+
+  .faq-disclosure__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-disclosure__summary:hover {
+    color: var(--muted-foreground);
+  }
+
+  .faq-disclosure[open] .faq-disclosure__chevron {
+    transform: rotate(180deg);
+  }
+
+  .faq-disclosure__chevron {
+    transition: transform 0.2s ease;
+  }
+</style>

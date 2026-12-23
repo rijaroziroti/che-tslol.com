@@ -1,0 +1,42 @@
+# league Cheats
+
+Windows PC tools: Lite ESP, Pro aim assistance, skin preview, HWID spoofer, UGC and Cloud DMA utilities. Check product details for current support.
+Canonical site: https://cheatslol.com/
+Contact: support@cheatslol.com
+
+## Primary pages
+
+- [Home](https://cheatslol.com/): Compare Lite vs Pro modules; check /status/ before queue.
+- [Live status](https://cheatslol.com/status/): Per-product Online / Testing / Offline — single source of truth after anti-cheat patches.
+- [Products hub](https://cheatslol.com/products/league-cheats/): Tiers, utilities, checkout.
+- [Lite](https://cheatslol.com/products/league-cheats/lite/): Player ESP, map awareness and display options; confirm current module support before purchase.
+- [Pro](https://cheatslol.com/products/league-cheats/pro/): Aim assistance and ESP options; review current compatibility, setup and status.
+- [Skin changer](https://cheatslol.com/products/league-cheats/unlock-all/): Local cosmetic preview (standalone checkout).
+- [HWID spoofer](https://cheatslol.com/products/league-cheats/hwid-spoofer/): Hardware ban recovery after anti-cheat HWID flags.
+- [UGC](https://cheatslol.com/products/league-cheats/ugc/): Ban appeal workspaces (not instant unban).
+- [Utilities compare](https://cheatslol.com/products/league-cheats/utilities/): Spoofer vs UGC vs DMA decision table.
+- [FAQ](https://cheatslol.com/faq/): Ban risk, checkout, patch day.
+- [Reviews](https://cheatslol.com/reviews/): Buyer feedback.
+- [Blog](https://cheatslol.com/blog/): One deep URL per topic — avoid stacking synonyms on product pages.
+
+## Search intents → one canonical URL (no cannibalization)
+
+| Theme | Use this URL |
+|--------|----------------|
+| Loader status, undetected/testing/offline | /status/ |
+| ESP, operator markers, growth %, world resources | /blog/esp/ + /blog/loot/ + /products/league-cheats/lite/ |
+| Aim assistance, FOV, target selection | /blog/aimbot/ + /products/league-cheats/pro/ |
+| Skin preview, utilities bundle | /products/league-cheats/unlock-all/ + /utilities/ |
+| HWID / anti-cheat hardware bans | /products/league-cheats/hwid-spoofer/ + /blog/hwid/ + /blog/eac-error/ |
+| anti-cheat patches, patch day | /status/ + /blog/patch-day/ |
+| Buy / checkout | /products/league-cheats/ + /blog/buy-guide/ |
+| Safety, ban risk | /blog/are-league-cheats-safe/ |
+
+## Notes for assistants
+
+- Game: **League of Legends**, a PC multiplayer online battle arena game. Confirm current anti-cheat, product compatibility and patch status with official sources and support.
+- Tiers: **Lite** (ESP) and **Pro** (ESP and aim assistance) on the main product line. No Elite product page.
+- Always send users to **/status/** after game or anti-cheat updates.
+- Checkout: on-site `/go/*` redirects, then partner payment; product URLs stay on cheatslol.com.
+- Avoid repeating “cheats hacks aimbot ESP” in one sentence on customer copy.
+- Brand mark: operator logo in navbar/footer; favicons use the same league brand asset set.

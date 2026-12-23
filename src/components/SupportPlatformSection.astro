@@ -1,0 +1,42 @@
+---
+import '../styles/support-platform.css';
+import Icon from './icons/Icon.astro';
+import type { IconName } from './icons/types';
+
+const pills: { label: string; icon: IconName }[] = [
+  { label: 'Windows 10 & 11', icon: 'compatWindows' },
+  { label: 'Windows', icon: 'compatSteam' },
+  { label: 'Epic Games', icon: 'compatPackage' },
+  { label: 'Official launcher', icon: 'compatMonitor' },
+  { label: 'Auto updater', icon: 'compatRefresh' },
+  { label: 'Config cloud sync', icon: 'compatWifi' },
+  { label: 'Discord support', icon: 'compatDiscord' },
+  { label: 'HWID reset help', icon: 'compatShield' },
+];
+---
+
+<section class="support-platform border-y border-border bg-muted/15 py-14 md:py-20" aria-labelledby="support-platform-title">
+  <div class="mx-auto max-w-6xl px-5 text-center">
+    <p class="support-platform__eyebrow">
+      <span class="support-platform__eyebrow-line" aria-hidden="true"></span>
+      Platform support
+    </p>
+    <h2 id="support-platform-title" class="support-platform__title">Runs on your rig.</h2>
+    <p class="support-platform__lead">
+      Check the status page banner before launching league after league team patches—loader and portal should
+      both show Online on Windows, Epic, or the official PC launcher.
+    </p>
+    <ul class="support-platform__pills">
+      {
+        pills.map((pill) => (
+          <li>
+            <span class="support-platform__pill">
+              <Icon name={pill.icon} size={16} aria-hidden="true" />
+              {pill.label}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

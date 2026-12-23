@@ -1,0 +1,52 @@
+---
+import {
+  contactTrustSection,
+  editorialAuthorsSection,
+  editorialStandardsSection,
+  reviewsPolicySection,
+} from '../data/siteEditorial';
+import { EDITORIAL_AUTHORS } from '../data/authors';
+import { SUPPORT_EMAIL } from '../config/site';
+
+const sections = [editorialStandardsSection, reviewsPolicySection, contactTrustSection];
+---
+
+<div class="mx-auto max-w-3xl px-5 pb-16 space-y-10">
+  <section id={editorialAuthorsSection.id} class="scroll-mt-24 border-t border-border pt-8">
+    <h2 class="text-xl font-semibold normal-case text-foreground">{editorialAuthorsSection.heading}</h2>
+    <p class="mt-3 text-sm leading-relaxed text-muted-foreground">{editorialAuthorsSection.intro}</p>
+    <ul class="mt-6 space-y-5">
+      {
+        EDITORIAL_AUTHORS.map((author) => (
+          <li id={author.profilePath.split('#')[1]} class="scroll-mt-24 rounded-lg border border-border bg-card/40 p-4">
+            <p class="font-semibold text-foreground">
+              <a href={author.profilePath} class="text-primary hover:underline">
+                {author.name}
+              </a>
+            </p>
+            <p class="mt-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">{author.role}</p>
+            {author.bio && <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{author.bio}</p>}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+  {
+    sections.map((section) => (
+      <section id={section.id} class="scroll-mt-24 border-t border-border pt-8">
+        <h2 class="text-xl font-semibold normal-case text-foreground">{section.heading}</h2>
+        {section.paragraphs.map((p) => (
+          <p class="mt-3 text-sm leading-relaxed text-muted-foreground">{p}</p>
+        ))}
+        {section.id === 'contact' && (
+          <p class="mt-3 text-sm text-muted-foreground">
+            Email:{' '}
+            <a class="font-medium text-primary hover:underline" href={`mailto:${SUPPORT_EMAIL}`}>
+              {SUPPORT_EMAIL}
+            </a>
+          </p>
+        )}
+      </section>
+    ))
+  }
+</div>

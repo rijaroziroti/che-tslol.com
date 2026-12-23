@@ -1,0 +1,89 @@
+{
+  "healthScore": 100,
+  "checks": [
+    {
+      "id": "verify",
+      "ok": true,
+      "label": "Core verify-site-seo",
+      "detail": ""
+    },
+    {
+      "id": "dup",
+      "ok": true,
+      "label": "Unique titles/descriptions",
+      "detail": ""
+    },
+    {
+      "id": "index",
+      "ok": true,
+      "label": "Indexation matrix",
+      "detail": ""
+    },
+    {
+      "id": "links",
+      "ok": true,
+      "label": "Sitemap + internal links",
+      "detail": ""
+    },
+    {
+      "id": "title-len",
+      "ok": true,
+      "label": "Home title length (30–65)",
+      "detail": "49 chars"
+    },
+    {
+      "id": "desc-len",
+      "ok": true,
+      "label": "Home meta description length",
+      "detail": "133 chars"
+    },
+    {
+      "id": "h1",
+      "ok": true,
+      "label": "Single H1 on homepage",
+      "detail": ""
+    },
+    {
+      "id": "schema-org",
+      "ok": true,
+      "label": "JSON-LD WebSite + Organization",
+      "detail": ""
+    },
+    {
+      "id": "robots-ai",
+      "ok": true,
+      "label": "robots.txt AI + /go/ rules",
+      "detail": ""
+    },
+    {
+      "id": "llms",
+      "ok": true,
+      "label": "llms.txt canonical domain",
+      "detail": ""
+    },
+    {
+      "id": "lcp-preload",
+      "ok": true,
+      "label": "Hero image preload in HTML",
+      "detail": ""
+    },
+    {
+      "id": "no-kw",
+      "ok": true,
+      "label": "No meta keywords",
+      "detail": ""
+    },
+    {
+      "id": "schema-product",
+      "ok": true,
+      "label": "Product schema on Lite page",
+      "detail": ""
+    },
+    {
+      "id": "schema-blog",
+      "ok": true,
+      "label": "BlogPosting on guide",
+      "detail": ""
+    }
+  ]
+}

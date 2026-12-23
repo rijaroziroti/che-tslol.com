@@ -1,0 +1,49 @@
+---
+import '../styles/full-toolkit.css';
+import { t } from '../i18n';
+import { fullToolkitIcons } from '../data/sectionIcons';
+import Icon from './icons/Icon.astro';
+
+const s = t.toolkit;
+---
+
+<section
+  id="full-toolkit"
+  class="full-toolkit border-y border-border bg-muted/20 py-16 md:py-24"
+  aria-labelledby="full-toolkit-title"
+>
+  <div class="mx-auto max-w-6xl px-5 md:px-6">
+    <header class="full-toolkit__header">
+      <p class="full-toolkit__eyebrow">{s.eyebrow}</p>
+      <div class="full-toolkit__intro">
+        <h2 id="full-toolkit-title" class="full-toolkit__title">
+          {s.title}
+        </h2>
+        <p class="full-toolkit__subtitle">{s.subtitle}</p>
+      </div>
+    </header>
+
+    <div class="full-toolkit__grid">
+      {
+        s.categories.map((category) => (
+          <article class="full-toolkit__card card-lift-hover">
+            <header class="full-toolkit__card-head">
+              <span class="full-toolkit__card-icon" aria-hidden="true">
+                <Icon name={fullToolkitIcons[category.id] ?? 'camera'} size={18} />
+              </span>
+              <h3 class="full-toolkit__card-title">{category.title}</h3>
+            </header>
+            <ul class="full-toolkit__list">
+              {category.features.map((feature) => (
+                <li class="full-toolkit__feature">
+                  <p class="full-toolkit__feature-title">{feature.title}</p>
+                  <p class="full-toolkit__feature-desc">{feature.desc}</p>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

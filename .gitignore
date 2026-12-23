@@ -1,0 +1,61 @@
+# leftover folders (safe to delete after flattening — only regenerable cache inside)
+site/
+temp-source/
+_agentic-seo-skill/
+.agentic-seo-skill/
+temp_clone/
+docs/lighthouse-*.json
+!docs/lighthouse-*-summary.json
+
+# build output
+dist/
+league-submission.zip
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+
+# environment variables
+.env
+.env.production
+
+# local design scratch (not shipped)
+/assets/
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/
+
+# wrangler local state
+.wrangler/
+.dev.vars*
+
+# Agentic SEO skill vendor copy + generated audit artifacts
+.cursor/skills/
+seo-audit/
+.seo-audit/
+/FULL-AUDIT-REPORT.md
+/ACTION-PLAN.md
+/SEO-REPORT.html
+/audit-results.json
+scripts/_local-seo-scan.mjs
+scripts/_orphan-check.mjs
+scripts/_ready-check.mjs
+
+seo-audit-evidence/
+seo-audit-reports/*.py
+seo-audit-reports/*.json
+seo-audit-reports/*.txt
+seo-audit-reports/*.html
+seo-audit-reports/parse-*.json
+seo-audit-reports/read-*.json

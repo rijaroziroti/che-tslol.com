@@ -1,0 +1,21 @@
+{
+  "label": "lcp-400",
+  "mobile": {
+    "performance": 91,
+    "seo": 100,
+    "fcp": "2.1 s",
+    "lcp": "3.2 s",
+    "si": "2.1 s",
+    "tbt": "50 ms",
+    "cls": "0.013"
+  },
+  "desktop": {
+    "performance": 99,
+    "seo": 100,
+    "fcp": "0.5 s",
+    "lcp": "0.7 s",
+    "si": "0.8 s",
+    "tbt": "0 ms",
+    "cls": "0.002"
+  }
+}

@@ -1,0 +1,121 @@
+---
+import { t } from '../i18n';
+import { checkoutPath } from '../config/checkout';
+import { externalLinkProps } from '../utils/externalLink';
+import AnimatedThemeSwitch from './AnimatedThemeSwitch.astro';
+import BurgerMorphIcon from './BurgerMorphIcon.astro';
+import Icon from './icons/Icon.astro';
+import type { IconName } from './icons/types';
+import { button as buttonTv } from '@/components/starwind/button/variants';
+
+const navIcons: Record<string, IconName> = {
+  Products: 'navProducts',
+  Blog: 'navBlog',
+  Reviews: 'users',
+  Forum: 'messageCircle',
+  Compare: 'layers',
+  FAQ: 'navFaq',
+  Support: 'navSupport',
+};
+
+const purchaseUrl = checkoutPath('league');
+const purchaseLink = externalLinkProps(purchaseUrl);
+const primaryBtn = buttonTv({ variant: 'primary', size: 'sm', class: 'w-full justify-center' });
+---
+
+<div class="lg:hidden">
+  <button
+    type="button"
+    class="inline-flex size-9 items-center justify-center rounded-lg border border-border/80 bg-background/50 text-foreground transition-colors hover:bg-muted"
+    aria-label={t.ui.menuOpen}
+    aria-controls="mobile-nav-dialog"
+    aria-expanded="false"
+    data-mobile-nav-open
+  >
+    <BurgerMorphIcon />
+  </button>
+
+  <dialog
+    id="mobile-nav-dialog"
+    class="mobile-nav-dialog"
+    aria-labelledby="mobile-nav-title"
+  >
+      <div class="mobile-nav-dialog__panel">
+        <div class="flex items-center justify-between gap-3 border-b border-border pb-3">
+          <p id="mobile-nav-title" class="text-base font-semibold normal-case text-foreground">{t.site.name}</p>
+          <button type="button" class="mobile-nav-dialog__close" data-mobile-nav-close aria-label="Close menu">
+            ×
+          </button>
+        </div>
+        <nav class="mt-3 flex flex-col gap-1" aria-label="Mobile">
+          {
+            t.nav.map((link) => (
+              <a
+                href={link.href}
+                class="nav-link flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-primary"
+                data-nav-link
+                aria-label={`Mobile ${link.label}`}
+                {...(link.scrollTarget ? { 'data-scroll-target': link.scrollTarget } : {})}
+              >
+                <Icon name={navIcons[link.label] ?? 'navFeatures'} size={16} />
+                <span class="sr-only">Mobile </span>
+                {link.label}
+              </a>
+            ))
+          }
+        </nav>
+        <a href={purchaseUrl} class={primaryBtn} aria-label={t.ui.checkoutAria} {...purchaseLink}>
+          {t.ui.browseCheatsMobile}
+        </a>
+        <div class="flex justify-center pt-2">
+          <AnimatedThemeSwitch size="sm" ariaLabel={t.ui.themeLight} />
+        </div>
+      </div>
+  </dialog>
+</div>
+
+<script>
+  function syncBurgerOpen(open: boolean) {
+    document.querySelectorAll<HTMLElement>('[data-mobile-nav-open]').forEach((btn) => {
+      btn.classList.toggle('is-menu-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
+  function bindMobileNav() {
+    const dialog = document.getElementById('mobile-nav-dialog') as HTMLDialogElement | null;
+    if (!dialog || dialog.dataset.bound === 'true') return;
+    dialog.dataset.bound = 'true';
+
+    const open = () => {
+      dialog.showModal();
+      syncBurgerOpen(true);
+      document.documentElement.classList.add('mobile-nav-open');
+    };
+    const close = () => {
+      dialog.close();
+      syncBurgerOpen(false);
+      document.documentElement.classList.remove('mobile-nav-open');
+    };
+
+    document.querySelectorAll<HTMLButtonElement>('[data-mobile-nav-open]').forEach((btn) => {
+      btn.addEventListener('click', open);
+    });
+    document.querySelectorAll<HTMLButtonElement>('[data-mobile-nav-close]').forEach((btn) => {
+      btn.addEventListener('click', close);
+    });
+    dialog.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      close();
+    });
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) close();
+    });
+    dialog.querySelectorAll('a[href]').forEach((link) => {
+      link.addEventListener('click', () => close());
+    });
+  }
+
+  bindMobileNav();
+  document.addEventListener('astro:page-load', bindMobileNav);
+</script>

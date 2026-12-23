@@ -1,0 +1,54 @@
+---
+import { ROUTES } from '../utils/path';
+import { checkoutPath } from '../config/checkout';
+import { externalLinkProps } from '../utils/externalLink';
+import { Button } from '@/components/starwind/button';
+
+interface LinkItem {
+  href: string;
+  label: string;
+}
+
+interface Props {
+  title?: string;
+  links?: LinkItem[];
+}
+
+const defaultLinks: LinkItem[] = [
+  { href: '/status/', label: 'status page before checkout' },
+  { href: ROUTES.products, label: 'Open products hub for all tiers' },
+  { href: '/blog/buy-guide/', label: 'Cheat subscription worth it?' },
+  { href: '/blog/lite-vs-pro/', label: 'Compare Lite vs Pro tiers' },
+  { href: '/blog/patch-day/', label: 'league patch-day checklist' },
+  { href: '/blog/external/', label: 'External loader & cloud DMA' },
+  { href: '/blog/map-overlay/', label: '2D radar & map overlay hack' },
+  { href: '/blog/recoil/', label: 'No strike timing & strike timing control guide' },
+  { href: '/products/league-cheats/pro/', label: 'Open Pro aim assist tier' },
+  { href: '/products/league-cheats/unlock-all/', label: 'league skin changer product page' },
+  { href: '/products/league-cheats/utilities/', label: 'HWID UGC unlock utility table' },
+  { href: ROUTES.blog, label: 'Read checkout and tier guides' },
+  { href: ROUTES.faq, label: 'Open buying FAQ answers' },
+  { href: ROUTES.reviews, label: 'See product review scores' },
+  { href: '/about/', label: 'About the league Cheats store' },
+  { href: '/support/', label: 'Open Discord support tickets' },
+  { href: '/privacy/', label: 'Read the privacy policy' },
+];
+
+const { title = 'Shop league cheats & guides', links = defaultLinks } = Astro.props;
+const checkout = checkoutPath('league');
+const checkoutAttrs = externalLinkProps(checkout);
+---
+
+<aside class="mt-12 rounded-xl border border-border bg-muted/20 p-6" aria-labelledby="seo-related-links-title">
+  <p id="seo-related-links-title" class="text-lg font-semibold normal-case text-foreground">{title}</p>
+  <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+    {links.map((item) => (
+      <li>
+        <a href={item.href} class="text-sm text-primary hover:underline">{item.label}</a>
+      </li>
+    ))}
+  </ul>
+  <div class="mt-6">
+    <Button as="a" href={checkout} variant="primary" size="sm" {...checkoutAttrs}>Go to secure checkout</Button>
+  </div>
+</aside>

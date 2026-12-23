@@ -1,0 +1,85 @@
+---
+import { t } from '../i18n';
+import { Separator } from '@/components/starwind/separator';
+
+const resourceLinks = [
+  { href: '/status/', label: 'status page', ariaLabel: 'Live loader status' },
+  { href: '/products/league-cheats/', label: 'league products hub', ariaLabel: 'Products hub' },
+  { href: '/blog/buy-guide/', label: 'Is a cheat subscription worth it?', ariaLabel: 'Subscription worth guide' },
+  { href: '/blog/', label: 'Blog archive', ariaLabel: 'Blog' },
+  { href: '/reviews/', label: 'Buyer feedback', ariaLabel: 'Reviews' },
+  { href: '/products/league-cheats/lite/', label: 'Lite tier feature list', ariaLabel: 'Lite cheats' },
+  { href: '/products/league-cheats/pro/', label: 'Pro tier feature list', ariaLabel: 'Pro cheats' },
+  { href: '/forum/', label: 'Buyer Q&A forum', ariaLabel: 'Forum' },
+  { href: '/about/', label: 'Status verification & editorial', ariaLabel: 'About and editorial standards' },
+  { href: '/support/', label: 'Discord ticket help', ariaLabel: 'Support' },
+];
+
+const legalLinks = [
+  { href: '/about/', label: t.footer.about },
+  { href: '/privacy/', label: t.footer.privacy },
+  { href: '/terms/', label: t.footer.terms },
+];
+---
+
+<footer class="border-t border-border bg-muted/30 py-16">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="space-y-4">
+        <a href="/" class="inline-flex items-center gap-2.5 font-[family-name:var(--font-heading)] text-lg font-bold" aria-label={t.ui.homeAria}>
+          <img src="/shared-logo.png" alt="League of Legends Cheats logo" width="44" height="44" class="object-contain" />
+          <span class="sr-only">Footer home </span>
+          <span aria-hidden="true">League of Legends <span class="text-primary">Cheats</span></span>
+        </a>
+        <p class="text-sm text-muted-foreground">{t.footer.tagline}</p>
+      </div>
+
+      <nav aria-label={t.footer.explore}>
+        <p class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t.footer.explore}</p>
+        <ul class="mt-3 space-y-2">
+          {t.footer.exploreLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="text-sm text-muted-foreground hover:text-primary"
+                aria-label={link.ariaLabel}
+                {...(link.scrollTarget ? { 'data-scroll-target': link.scrollTarget } : {})}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav aria-label={t.footer.support}>
+        <p class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t.footer.support}</p>
+        <ul class="mt-3 space-y-2">
+          {resourceLinks.map((link) => (
+            <li>
+              <a href={link.href} class="text-sm text-muted-foreground hover:text-primary" aria-label={link.ariaLabel}>
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav aria-label={t.footer.legal}>
+        <p class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t.footer.legal}</p>
+        <ul class="mt-3 space-y-2">
+          {legalLinks.map((link) => (
+            <li>
+              <a href={link.href} class="text-sm text-muted-foreground hover:text-primary">{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+
+    <Separator class="my-8" />
+    <p class="text-left text-sm text-muted-foreground">
+      &copy; {new Date().getFullYear()} {t.site.name} · {t.site.domain}
+    </p>
+  </div>
+</footer>

@@ -1,0 +1,30 @@
+{
+  "source": "dist/about/index.html",
+  "checkedAt": "2026-12-12T23:05:44.423Z",
+  "signals": [
+    {
+      "id": "editorial-policy",
+      "ok": true
+    },
+    {
+      "id": "contact-email",
+      "ok": true
+    },
+    {
+      "id": "author-or-org",
+      "ok": true
+    },
+    {
+      "id": "no-fake-credentials",
+      "ok": true
+    },
+    {
+      "id": "review-disclosure",
+      "ok": true
+    },
+    {
+      "id": "json-ld-publishing",
+      "ok": true
+    }
+  ]
+}

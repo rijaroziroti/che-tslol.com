@@ -1,0 +1,41 @@
+---
+import Icon from './icons/Icon.astro';
+import { ROUTES } from '../utils/path';
+import { blogTagIcons } from '../data/sectionIcons';
+import type { BlogPost } from '../i18n/types';
+import type { IconName } from './icons/types';
+import { Badge } from '@/components/starwind/badge';
+
+interface Props {
+  post: BlogPost;
+  displayDate?: string;
+  displayReadTime?: string;
+  class?: string;
+}
+
+const { post, displayDate, displayReadTime, class: className } = Astro.props;
+const date = displayDate ?? post.date;
+const readTime = displayReadTime ?? post.readTime;
+const tagIcon: IconName = blogTagIcons[post.tag] ?? 'tag';
+---
+
+<div class:list={['blog-article__toolbar', className]}>
+  <a href={ROUTES.blog} class="blog-article__toolbar-back shrink-0">
+    <Icon name="chevronLeft" size={15} aria-hidden="true" />
+    All articles
+  </a>
+  <div class="blog-article__toolbar-meta">
+    <Badge variant="secondary" size="sm" class="blog-article__toolbar-badge max-w-[9rem] gap-1 rounded-full" title={post.tag}>
+      <Icon name={tagIcon} size={12} class="shrink-0" />
+      <span class="truncate">{post.tag}</span>
+    </Badge>
+    <Badge variant="outline" size="sm" class="blog-article__toolbar-badge max-w-[7rem] gap-1 rounded-full" title={readTime}>
+      <Icon name="clock" size={12} class="shrink-0" />
+      <span class="truncate">{readTime}</span>
+    </Badge>
+    <Badge variant="outline" size="sm" class="blog-article__toolbar-badge max-w-[8.5rem] gap-1 rounded-full" title={date}>
+      <Icon name="calendar" size={12} class="shrink-0" />
+      <span class="truncate">{date}</span>
+    </Badge>
+  </div>
+</div>

@@ -1,0 +1,207 @@
+---
+import Icon from './icons/Icon.astro';
+import ResponsiveImage from './ResponsiveImage.astro';
+import { HERO_IMAGE_SIZES, HERO_IMAGE_WIDTHS } from '../utils/responsiveImage';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/starwind/carousel';
+import {
+  carousel,
+  carouselContainer,
+  carouselContent,
+  carouselItem,
+} from '@/components/starwind/carousel/variants';
+
+interface Slide {
+  src: string;
+  alt: string;
+  caption: string;
+  captionDesc: string;
+}
+
+interface Props {
+  images: Slide[];
+  id: string;
+  variant?: 'default' | 'hero';
+  desktopOnly?: boolean;
+  /** Homepage operator only — hover-reveal prev/next arrows */
+  showNavArrows?: boolean;
+}
+
+const { images, id, variant = 'default', desktopOnly = false, showNavArrows = false } = Astro.props;
+const isHero = variant === 'hero';
+const imageSizes = isHero ? HERO_IMAGE_SIZES : '(min-width: 1024px) 640px, 100vw';
+const imageWidths = isHero ? HERO_IMAGE_WIDTHS : undefined;
+---
+
+<div
+  class:list={[
+    'relative w-full',
+    'rounded-xl border border-border bg-card p-2 shadow-sm',
+    desktopOnly && 'hidden lg:block',
+  ]}
+  id={id}
+  data-hero-embla-wrap={isHero || undefined}
+>
+  {
+    isHero ? (
+      <div
+        role="region"
+        aria-roledescription="carousel"
+        data-sw-carousel
+        data-axis="x"
+        data-auto-init="false"
+        data-opts={JSON.stringify({ loop: images.length > 1, align: 'start' })}
+        data-hero-embla
+        class:list={[carousel(), 'w-full']}
+      >
+        <div data-sw-carousel-viewport class={carouselContent()}>
+          <div data-sw-carousel-container class={carouselContainer({ class: 'w-full' })}>
+            {images.map((img, i) => (
+              <div
+                data-sw-carousel-item
+                role="group"
+                aria-roledescription="slide"
+                class={carouselItem()}
+              >
+                <figure class="hero-slide-frame overflow-hidden rounded-lg bg-muted/30">
+                  <ResponsiveImage
+                    src={img.src}
+                    alt={img.alt}
+                    width={960}
+                    height={540}
+                    widths={isHero && i > 0 ? ([320, 400, 512] as const) : imageWidths}
+                    loading={i === 0 ? 'eager' : 'lazy'}
+                    decoding={i === 0 ? 'sync' : 'async'}
+                    fetchPriority={i === 0 ? 'high' : undefined}
+                    sizes={imageSizes}
+                    desktopOnly={desktopOnly}
+                    class="hero-slide-img"
+                  />
+                  {(img.caption || img.captionDesc) && (
+                    <figcaption class="sr-only mt-2 px-1 text-sm text-muted-foreground">
+                      <strong class="text-foreground">{img.caption}</strong>
+                      {img.captionDesc && ` — ${img.captionDesc}`}
+                    </figcaption>
+                  )}
+                </figure>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    ) : (
+      <Carousel
+        autoInit
+        opts={{ loop: images.length > 1, align: 'start' }}
+        class="w-full"
+      >
+        <CarouselContent>
+          {images.map((img, i) => (
+            <CarouselItem class="basis-full">
+              <figure class="overflow-hidden rounded-lg">
+                <ResponsiveImage
+                  src={img.src}
+                  alt={img.alt}
+                  width={960}
+                  height={540}
+                  widths={imageWidths}
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  sizes={imageSizes}
+                  desktopOnly={desktopOnly}
+                />
+                {(img.caption || img.captionDesc) && (
+                  <figcaption class="mt-2 px-1 text-sm text-muted-foreground">
+                    <strong class="text-foreground">{img.caption}</strong>
+                    {img.captionDesc && ` — ${img.captionDesc}`}
+                  </figcaption>
+                )}
+              </figure>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        {images.length > 1 && (
+          <>
+            <CarouselPrevious class="!left-2 !top-1/2 z-10 bg-card/90 shadow-sm" />
+            <CarouselNext class="!right-2 !top-1/2 z-10 bg-card/90 shadow-sm" />
+          </>
+        )}
+      </Carousel>
+    )
+  }
+  {isHero && showNavArrows && images.length > 1 && (
+    <>
+      <button
+        type="button"
+        class="hero-carousel-arrow hero-carousel-arrow--prev"
+        data-hero-embla-prev
+        aria-label="Previous slide"
+      >
+        <Icon name="chevronLeft" size={22} />
+      </button>
+      <button
+        type="button"
+        class="hero-carousel-arrow hero-carousel-arrow--next"
+        data-hero-embla-next
+        aria-label="Next slide"
+      >
+        <Icon name="chevronRight" size={22} />
+      </button>
+    </>
+  )}
+  {isHero && images.length > 1 && (
+    <div
+      class="pointer-events-none absolute inset-x-2 bottom-3 flex justify-center"
+      data-hero-embla-dots
+      role="tablist"
+      aria-label="Hero slides"
+    >
+      <div class="pointer-events-auto flex items-center gap-1.5 rounded-full border border-white/10 bg-black/45 px-2.5 py-1.5 backdrop-blur-sm">
+        {images.map((img, i) => (
+          <button
+            type="button"
+            role="tab"
+            class="hero-embla-dot relative h-2 shrink-0 overflow-hidden rounded-full bg-white/30 transition-[width] duration-300 data-[active=false]:w-2 data-[active=true]:w-9"
+            data-hero-embla-dot={i}
+            aria-label={img.alt || `Slide ${i + 1}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            data-active={i === 0 ? 'true' : 'false'}
+          >
+            <span
+              class="hero-embla-progress pointer-events-none absolute inset-y-0 left-0 w-0 rounded-full bg-primary"
+              data-hero-embla-progress
+              aria-hidden="true"
+            />
+          </button>
+        ))}
+      </div>
+    </div>
+  )}
+</div>
+
+{isHero && (
+  <script>
+    function bootHeroCarousel() {
+      const mobile = window.matchMedia('(max-width: 767px)').matches;
+      if (mobile) {
+        void import('../scripts/hero-mobile-scroll.ts').then((m) => m.initMobileHeroCarousel());
+        return;
+      }
+      void import('../scripts/hero-embla-desktop.ts').then((m) => m.initDesktopHeroCarousel());
+    }
+    const schedule = () => {
+      const run = () => bootHeroCarousel();
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(run, { timeout: 3600 });
+      } else {
+        window.setTimeout(run, 400);
+      }
+    };
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+  </script>
+)}

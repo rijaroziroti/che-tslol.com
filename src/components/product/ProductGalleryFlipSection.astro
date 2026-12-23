@@ -1,0 +1,55 @@
+---
+import '../../styles/product-gallery-flip.css';
+import SectionHeader from '../SectionHeader.astro';
+import { productGalleryCards } from '../../data/productGalleryCards';
+import Icon from '../icons/Icon.astro';
+---
+
+<section class="product-gallery-flip" aria-labelledby="product-gallery-title">
+  <SectionHeader
+    eyebrow="Gallery"
+    title="In-raid look"
+    desc="Hover a card to flip it—front shows the capture, back lists what that module does in mission."
+    titleId="product-gallery-title"
+    headingLevel="h2"
+    centered
+    wide
+  />
+
+  <ul class="product-gallery-flip__grid list-none p-0 m-0">
+    {
+      productGalleryCards.map((card) => (
+        <li>
+          <article class="product-flip-card" tabindex={0}>
+            <div class="product-flip-card__inner">
+              <div class="product-flip-card__face product-flip-card__face--front">
+                <div class="product-flip-card__media">
+                  <span class="product-flip-card__tag">{card.tag}</span>
+                  <img src={card.image} alt={card.imageAlt} width={640} height={400} loading="lazy" decoding="async" />
+                </div>
+                <div class="product-flip-card__body">
+                  <h3 class="product-flip-card__title">{card.title}</h3>
+                  <div class="product-flip-card__meta">
+                    <span>cheatslol.com</span>
+                    <span class="product-flip-card__hint">
+                      Flip for details
+                      <Icon name="arrowRight" size={12} class="inline-block" aria-hidden="true" />
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="product-flip-card__face product-flip-card__face--back">
+                <p class="product-flip-card__back-title">{card.tag} highlights</p>
+                <ul class="product-flip-card__list">
+                  {card.points.map((point) => (
+                    <li>{point}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </article>
+        </li>
+      ))
+    }
+  </ul>
+</section>

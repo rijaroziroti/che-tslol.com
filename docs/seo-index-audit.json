@@ -1,0 +1,185 @@
+{
+  "generatedAt": "2026-12-20T12:32:40.434Z",
+  "htmlPageCount": 81,
+  "indexableCount": 53,
+  "excludedCount": 28,
+  "excluded": [
+    {
+      "pathname": "/blog/league-anti-cheat-undetected/",
+      "robots": "noindex, nofollow",
+      "canonical": "https://cheatslol.com/blog/are-league-cheats-safe/",
+      "reason": "robots noindex"
+    },
+    {
+      "pathname": "/blog/league-combat-assist-silent-magic-bullet/",
+      "robots": "noindex, nofollow",
+      "canonical": "https://cheatslol.com/blog/aimbot/",
+      "reason": "robots noindex"
+    },
+    {
+      "pathname": "/blog/league-esp-ESP/",
+      "robots": "noindex, nofollow",
+      "canonical": "https://cheatslol.com/blog/esp/",
+      "reason": "robots noindex"
+    },
+    {
+      "pathname": "/blog/league-patch-day-checklist/",
+      "robots": "noindex, nofollow",
+      "canonical": "https://cheatslol.com/blog/patch-day/",
+      "reason": "robots noindex"
+    },
+    {
+      "pathname": "/blog/league-resources-aim/",
+      "robots": "noindex, nofollow",
+      "canonical": "https://cheatslol.com/blog/loot/",
+      "reason": "robots noindex"
+    },
+    {
+      "pathname": "/blog/buy-league-combat-assist-ranked/",
+      "robots": "noindex, nofollow",
+      "canonical": "https://cheatslol.com/blog/buy-guide/",
+      "reason": "robots noindex"
+    },
+    {
+      "pathname": "/blog/cameras/",
+      "robots": "noindex, nofollow",
+      "canonical": "https://cheatslol.com/blog/esp/",
+      "reason": "robots noindex"
+    },
+    {
+      "pathname": "/blog/dupe/",
+      "robots": "noindex, nofollow",
+      "canonical": "https://cheatslol.com/blog/free/",
+      "reason": "robots noindex"
+    },
+    {
+      "pathname": "/blog/elite/",
+      "robots": "noindex",
+      "canonical": "https://cheatslol.com/blog/lite-vs-pro/",
+      "reason": "robots noindex"
+    },
+    {
+      "pathname": "/blog/roles/",
+      "robots": "noindex, nofollow",
+      "canonical": "https://cheatslol.com/blog/esp/",
+      "reason": "robots noindex"
+    },
+    {
+      "pathname": "/blog/undetected-league-cheats/",
+      "robots": "noindex, nofollow",
+      "canonical": "https://cheatslol.com/blog/are-league-cheats-safe/",
+      "reason": "robots noindex"
+    },
+    {
+      "pathname": "/blog/vehicles/",
+      "robots": "noindex, nofollow",
+      "canonical": "https://cheatslol.com/blog/esp/",
+      "reason": "robots noindex"
+    },
+    {
+      "pathname": "/forum/aim-smooth/",
+      "robots": "noindex, nofollow",
+      "canonical": "https://cheatslol.com/blog/aimbot/",
+      "reason": "robots noindex"
+    },
+    {
+      "pathname": "/forum/eac-init/",
+      "robots": "noindex, nofollow",
+      "canonical": "https://cheatslol.com/blog/eac-error/",
+      "reason": "robots noindex"
+    },
+    {
+      "pathname": "/forum/esp-include/",
+      "robots": "noindex, nofollow",
+      "canonical": "https://cheatslol.com/blog/esp/",
+      "reason": "robots noindex"
+    },
+    {
+      "pathname": "/forum/esp-setup/",
+      "robots": "noindex, nofollow",
+      "canonical": "https://cheatslol.com/blog/esp/",
+      "reason": "robots noindex"
+    },
+    {
+      "pathname": "/forum/ext-loader/",
+      "robots": "noindex, nofollow",
+      "canonical": "https://cheatslol.com/blog/external/",
+      "reason": "robots noindex"
+    },
+    {
+      "pathname": "/forum/fov-settings/",
+      "robots": "noindex, nofollow",
+      "canonical": "https://cheatslol.com/blog/fov/",
+      "reason": "robots noindex"
+    },
+    {
+      "pathname": "/forum/hwid-check/",
+      "robots": "noindex, nofollow",
+      "canonical": "https://cheatslol.com/blog/hwid/",
+      "reason": "robots noindex"
+    },
+    {
+      "pathname": "/forum/pre-install/",
+      "robots": "noindex, nofollow",
+      "canonical": "https://cheatslol.com/blog/features/",
+      "reason": "robots noindex"
+    },
+    {
+      "pathname": "/forum/shot-timing-drill/",
+      "robots": "noindex, nofollow",
+      "canonical": "https://cheatslol.com/blog/bones/",
+      "reason": "robots noindex"
+    },
+    {
+      "pathname": "/forum/skin-info/",
+      "robots": "noindex, nofollow",
+      "canonical": "https://cheatslol.com/blog/skins/",
+      "reason": "robots noindex"
+    },
+    {
+      "pathname": "/forum/stream-check/",
+      "robots": "noindex, nofollow",
+      "canonical": "https://cheatslol.com/blog/stream-proof/",
+      "reason": "robots noindex"
+    },
+    {
+      "pathname": "/go/league/",
+      "robots": "noindex",
+      "canonical": "https://zadeyo.com/go/RIJA?to=%2Fproducts%2Fleague&amp;sf=zadeyo",
+      "reason": "checkout redirect (/go/); robots noindex"
+    },
+    {
+      "pathname": "/go/cloud-dma/",
+      "robots": "noindex",
+      "canonical": "https://zadeyo.com/go/RIJA?to=%2Fproducts%2Fcloud-dma&amp;sf=zadeyo",
+      "reason": "checkout redirect (/go/); robots noindex"
+    },
+    {
+      "pathname": "/go/hwid-spoofer/",
+      "robots": "noindex",
+      "canonical": "https://zadeyo.com/go/RIJA?to=%2Fproducts%2Fhwid-spoofer&amp;sf=zadeyo",
+      "reason": "checkout redirect (/go/); robots noindex"
+    },
+    {
+      "pathname": "/go/skin-changer/",
+      "robots": "noindex",
+      "canonical": "https://zadeyo.com/go/RIJA?to=%2Fproducts%2Fskin-changer&amp;sf=zadeyo",
+      "reason": "checkout redirect (/go/); robots noindex"
+    },
+    {
+      "pathname": "/go/ugc/",
+      "robots": "noindex",
+      "canonical": "https://zadeyo.com/go/RIJA?to=%2Fproducts%2Fugc&amp;sf=zadeyo",
+      "reason": "checkout redirect (/go/); robots noindex"
+    }
+  ],
+  "canonicalMismatchCount": 0,
+  "canonicalMismatches": [],
+  "sitemapUrlCount": 53,
+  "indexableNotInSitemap": [],
+  "sitemapNotInDist": [],
+  "brokenInternalLinkCount": 0,
+  "brokenInternalSample": [],
+  "robotsTxtDisallowGo": true,
+  "robotsTxtHasSitemap": true
+}

@@ -1,0 +1,23 @@
+{
+  "generated": "2026-12-13",
+  "url": "http://localhost:3002/",
+  "mobile": {
+    "performance": 98,
+    "fcp": "1.5 s",
+    "lcp": "2.1 s",
+    "speedIndex": "2.4 s",
+    "tbt": "40 ms",
+    "cls": "0"
+  },
+  "changes": [
+    "Native <dialog> mobile nav (removed Starwind Sheet/Drawer JS from homepage)",
+    "Deferred Starwind theme controller on mobile until menu/theme interaction",
+    "Mobile hero: CSS scroll-snap only (no Embla on ≤767px)",
+    "Astro prefetch disabled",
+    "Native <details> FAQ (no accordion JS)"
+  ],
+  "liveVerification": {
+    "status": "NOT_VERIFIED",
+    "reason": "buyleaguecheats.com unreachable from CI environment + PSI HTTP 429 without API key"
+  }
+}

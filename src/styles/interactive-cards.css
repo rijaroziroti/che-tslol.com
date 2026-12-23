@@ -1,0 +1,25 @@
+/* Shared hover lift — subtle border shift, no heavy glow */
+.card-lift-hover {
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.card-lift-hover:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in oklch, var(--primary) 28%, var(--border));
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, var(--primary) 14%, transparent),
+    0 6px 18px rgb(0 0 0 / 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-lift-hover {
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .card-lift-hover:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,25 @@
+---
+import '../../styles/product-module-features.css';
+import { PRODUCT_MODULE_FEATURE_CARDS } from '../../data/productModuleFeatureCards';
+import ProductModuleFeatureCard from './ProductModuleFeatureCard.astro';
+---
+
+<section id="features" class="pmf-section py-14 md:py-16" aria-labelledby="pmf-heading">
+  <div class="mx-auto max-w-6xl px-5">
+    <h2 id="pmf-heading" class="pmf-section__title">What League of Legends Cheats Unlock</h2>
+    <p class="pmf-section__lead">
+      Explore the combat, vision, tactical, performance, configuration, and quality-of-life features available for
+      League of Legends on PC. Compare the tools and choose a setup that fits your play style.
+    </p>
+
+    <ul class="pmf-grid" role="list">
+      {
+        PRODUCT_MODULE_FEATURE_CARDS.map((card) => (
+          <li>
+            <ProductModuleFeatureCard card={card} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

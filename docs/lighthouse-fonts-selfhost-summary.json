@@ -1,0 +1,21 @@
+{
+  "label": "fonts-selfhost",
+  "mobile": {
+    "performance": 86,
+    "seo": 100,
+    "fcp": "2.1 s",
+    "lcp": "3.2 s",
+    "si": "2.6 s",
+    "tbt": "250 ms",
+    "cls": "0.013"
+  },
+  "desktop": {
+    "performance": 100,
+    "seo": 100,
+    "fcp": "0.5 s",
+    "lcp": "0.7 s",
+    "si": "0.9 s",
+    "tbt": "0 ms",
+    "cls": "0.002"
+  }
+}

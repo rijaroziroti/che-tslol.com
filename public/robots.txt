@@ -1,0 +1,37 @@
+User-agent: *
+Allow: /
+
+Disallow: /go/
+
+# AI crawlers - allow citation/search assistants; block bulk training scrapers
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+Sitemap: https://cheatslol.com/sitemap-index.xml
+
+# LLM site map: https://cheatslol.com/llms.txt
+# RSS: https://cheatslol.com/rss.xml

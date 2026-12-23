@@ -1,0 +1,71 @@
+{
+  "generatedAt": "2026-12-21T11:20:42.983Z",
+  "checks": [
+    {
+      "id": "tech-verify",
+      "ok": true,
+      "label": "Site SEO verify script",
+      "detail": ""
+    },
+    {
+      "id": "dup-meta",
+      "ok": true,
+      "label": "Unique titles/descriptions",
+      "detail": ""
+    },
+    {
+      "id": "indexation",
+      "ok": true,
+      "label": "Indexation audit",
+      "detail": ""
+    },
+    {
+      "id": "robots",
+      "ok": true,
+      "label": "robots.txt + sitemap URL",
+      "detail": ""
+    },
+    {
+      "id": "llms",
+      "ok": true,
+      "label": "llms.txt on-domain",
+      "detail": ""
+    },
+    {
+      "id": "canonical",
+      "ok": true,
+      "label": "Canonical + hreflang on homepage",
+      "detail": ""
+    },
+    {
+      "id": "social",
+      "ok": true,
+      "label": "Open Graph + Twitter cards",
+      "detail": ""
+    },
+    {
+      "id": "schema-home",
+      "ok": true,
+      "label": "JSON-LD on homepage",
+      "detail": ""
+    },
+    {
+      "id": "eeat",
+      "ok": true,
+      "label": "E-E-A-T author / policy on About",
+      "detail": ""
+    },
+    {
+      "id": "no-keywords",
+      "ok": true,
+      "label": "Meta keywords removed (Agentic: low value)",
+      "detail": ""
+    },
+    {
+      "id": "checkout-block",
+      "ok": true,
+      "label": "Checkout /go/ disallowed",
+      "detail": ""
+    }
+  ]
+}

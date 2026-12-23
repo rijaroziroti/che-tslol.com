@@ -1,0 +1,79 @@
+---
+import '../../../styles/product-cheat-page.css';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { t } from '../../../i18n';
+import { catalogProducts, productHub, shopCards } from '../../../data/products';
+import { resolvePageSeo } from '../../../config/seo';
+import { breadcrumbSchema, collectionPageSchema, itemListSchema } from '../../../utils/schema';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import CatalogCard from '../../../components/CatalogCard.astro';
+import ProductModuleFeaturesSection from '../../../components/product/ProductModuleFeaturesSection.astro';
+import { productPath } from '../../../utils/path';
+import SeoRelatedLinks from '../../../components/SeoRelatedLinks.astro';
+import { getPageH1, getPageH2 } from '../../../config/pageSeo';
+import PageIntro from '../../../components/PageIntro.astro';
+import ProductGalleryFlipSection from '../../../components/product/ProductGalleryFlipSection.astro';
+
+const seo = resolvePageSeo('/products/league-cheats/');
+const pageH1 = getPageH1('/products/league-cheats/') ?? t.products.title;
+const pageH2 = getPageH2('/products/league-cheats/') ?? t.products.heading;
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Products', path: productHub.path },
+];
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  jsonLd={[
+    collectionPageSchema({
+      name: productHub.title,
+      description: productHub.description,
+      url: productHub.path,
+    }),
+    breadcrumbSchema(breadcrumbs),
+    itemListSchema(
+      catalogProducts.map((product) => ({
+        name: product.title,
+        url: productPath(product.slug),
+      })),
+    ),
+  ]}
+>
+  <section class="py-8 md:py-12">
+    <div class="mx-auto max-w-6xl px-5">
+      <Breadcrumbs items={breadcrumbs} />
+
+      <PageIntro
+        class="mt-6"
+        h1={pageH1}
+        accent={pageH2}
+        description={`${t.products.subtitle} Compare tiers below, then scroll to see what each module unlocks for League of Legends and anti-cheat-backed servers.`}
+      />
+
+      <div class="catalog-grid catalog-grid--products-hub mt-10">
+        {shopCards.map((card) => (
+          <CatalogCard
+            eyebrow={card.eyebrow}
+            title={card.title}
+            href={card.href}
+            buyUrl={card.buyUrl}
+            desc={card.desc}
+            buyLabel={card.buyLabel}
+            accent={card.accent}
+            viewLabel="Details"
+          />
+        ))}
+      </div>
+
+      <ProductGalleryFlipSection />
+    </div>
+  </section>
+
+  <ProductModuleFeaturesSection />
+
+  <div class="mx-auto max-w-6xl px-5 pb-16">
+    <SeoRelatedLinks title="More league cheat resources" />
+  </div>
+</BaseLayout>

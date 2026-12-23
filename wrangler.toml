@@ -1,0 +1,23 @@
+# Static Astro site → Cloudflare Worker + assets.
+# Temporary deployment on the account's workers.dev subdomain.
+# Keep the future cheatslol.com canonical URLs in the generated site.
+# Add custom-domain routes only after the domain's Cloudflare zone is active.
+# run_worker_first keeps checkout redirects and security headers active.
+name = "che-t-league-net"
+main = "src/worker.ts"
+compatibility_date = "2026-10-26"
+workers_dev = true
+
+# Build-time (Cloudflare dashboard or GitHub Actions): set secret INDEXNOW_KEY so
+# `npm run build` publishes /{key}.txt and runs IndexNow. See docs/DEPLOY.md.
+[vars]
+INDEXNOW_HOST = "cheatslol.com"
+
+# Build is run in CI before `wrangler deploy` — avoid double-build here (faster, clearer logs).
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "404-page"
+html_handling = "force-trailing-slash"
+run_worker_first = true

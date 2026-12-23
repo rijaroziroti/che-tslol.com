@@ -1,0 +1,21 @@
+{
+  "label": "plan-before",
+  "mobile": {
+    "performance": 99,
+    "seo": 100,
+    "fcp": "1.6 s",
+    "lcp": "1.8 s",
+    "si": "1.6 s",
+    "tbt": "30 ms",
+    "cls": "0"
+  },
+  "desktop": {
+    "performance": 100,
+    "seo": 100,
+    "fcp": "0.4 s",
+    "lcp": "0.5 s",
+    "si": "0.8 s",
+    "tbt": "0 ms",
+    "cls": "0"
+  }
+}

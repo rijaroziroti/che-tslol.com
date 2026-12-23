@@ -1,0 +1,274 @@
+---
+import '../../styles/blog-pages.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { t } from '../../i18n';
+import {
+  getAllBlogSlugs,
+  getBlogContextNote,
+  getBlogEditorOutro,
+  getBlogPost,
+  getEffectivePublishDate,
+  getEffectiveReadTime,
+  getRelatedBlogPosts,
+} from '../../data/blog';
+import { fitMetaDescription, fitMetaTitle } from '../../config/seo';
+import { getBlogPostMeta } from '../../config/blogPostMeta';
+import { getBlogCanonicalPolicy } from '../../config/blogSeoIndex';
+import {
+  articleSchema,
+  breadcrumbSchema,
+  faqPageSchema,
+  parseBlogDate,
+} from '../../utils/schema';
+import { checkoutPath, resolveCheckoutHref } from '../../config/checkout';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ResponsiveImage from '../../components/ResponsiveImage.astro';
+import BlogSidebar from '../../components/BlogSidebar.astro';
+import BlogPostTopBar from '../../components/BlogPostTopBar.astro';
+import { getBlogFaqs, type SiteFaqItem } from '../../data/faq';
+import SiteFaqSection from '../../components/SiteFaqSection.astro';
+import Icon from '../../components/icons/Icon.astro';
+import type { BlogBlock } from '../../data/blog';
+import { Badge } from '@/components/starwind/badge';
+import { Button } from '@/components/starwind/button';
+import { Prose } from '@/components/starwind/prose';
+import BlogPostCta from '../../components/BlogPostCta.astro';
+import { blogPostPath, normalizeInternalPath, ROUTES } from '../../utils/path';
+import { resolveBlogAuthor } from '../../data/authors';
+import { resolveBlogOgImage } from '../../data/blog/covers';
+import { absoluteAssetUrl } from '../../config/seo';
+
+export function getStaticPaths() {
+  return getAllBlogSlugs().map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const post = getBlogPost(slug!);
+
+if (!post) {
+  return Astro.redirect('/blog/');
+}
+
+/** Supporting / duplicate guides — crawlable for users, canonical to primary URL, out of index. */
+const blogCanonicalTo = getBlogCanonicalPolicy(post.slug, post.supportOf);
+const thinBlogDuplicate = Boolean(blogCanonicalTo);
+
+const authorProfile = resolveBlogAuthor(post.author, post.slug);
+
+const editorialMeta = getBlogPostMeta(post.slug);
+const metaTitle = editorialMeta?.title ?? fitMetaTitle(post.title, '');
+const metaDescription = fitMetaDescription(editorialMeta?.description ?? post.desc, 150);
+
+const postPath = `/blog/${post.slug}/`;
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Blog guides', path: '/blog/' },
+  { name: post.title, path: postPath },
+];
+
+const related = getRelatedBlogPosts(post.slug, 3);
+
+function linkify(text: string): string {
+  return text
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_match, label: string, href: string) => {
+      const normalized = normalizeInternalPath(href);
+      return `<a href="${normalized}">${label}</a>`;
+    })
+    .replace(/(https:\/\/(?:cheatleague\.net|www\.cheatleague\.net)[^\s.,;)]*)/g, (_match, url: string) => {
+      const path = url.replace(/^https:\/\/(?:www\.)?cheatleague\.net/, '');
+      const normalized = normalizeInternalPath(path);
+      const href = normalized.startsWith('http') ? normalized : `https://cheatslol.com${normalized}`;
+      return `<a href="${href}">${url}</a>`;
+    });
+}
+
+function slugify(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+const displayDate = getEffectivePublishDate(post);
+const displayReadTime = getEffectiveReadTime(post);
+const contextNote = getBlogContextNote(post);
+const editorOutro = getBlogEditorOutro(post);
+const published = parseBlogDate(displayDate);
+const modified = published;
+const postFaqs: SiteFaqItem[] | undefined = post.faqs?.map((item, i) => ({
+  id: `post-faq-${post.slug}-${i}`,
+  topic: 'blog' as const,
+  icon: 'faqBlogDefault1' as const,
+  q: item.q,
+  a: item.a,
+}));
+const blogFaqs = postFaqs?.length ? postFaqs : getBlogFaqs(post.tag, post.slug);
+const ogImage = resolveBlogOgImage(post.image);
+const jsonLd = [
+  articleSchema({
+    name: post.title,
+    description: post.desc,
+    url: postPath,
+    image: absoluteAssetUrl(ogImage),
+    datePublished: published,
+    dateModified: modified,
+    authorName: authorProfile.name,
+    authorProfilePath: authorProfile.profilePath,
+  }),
+  breadcrumbSchema(breadcrumbs),
+  ...(postFaqs?.length ? [faqPageSchema(postFaqs)] : []),
+];
+---
+
+<BaseLayout
+  title={metaTitle}
+  description={metaDescription}
+  ogType="article"
+  ogImage={ogImage}
+  ogImageAlt={post.imageAlt ?? post.title}
+  ogImageWidth={1200}
+  ogImageHeight={630}
+  articlePublishedTime={published}
+  articleModifiedTime={modified}
+  jsonLd={jsonLd}
+  noindex={thinBlogDuplicate}
+  canonicalPath={blogCanonicalTo}
+>
+  <article class="py-8 md:py-12">
+    <div class="mx-auto max-w-6xl px-5">
+      <Breadcrumbs items={breadcrumbs} />
+
+      <BlogPostTopBar
+        post={post}
+        displayDate={displayDate}
+        displayReadTime={displayReadTime}
+        class="mt-6"
+      />
+
+      <div class="blog-article__layout mt-4 grid gap-6 lg:grid-cols-[minmax(14rem,16.5rem)_minmax(0,1fr)] lg:items-start lg:gap-8 xl:grid-cols-[17.5rem_minmax(0,1fr)]">
+        <BlogSidebar post={post} related={related} class="order-2 lg:order-1" />
+
+        <div class="order-1 min-w-0 lg:order-2">
+          <figure class="blog-article__hero">
+            <ResponsiveImage
+              src={post.image}
+              alt={post.imageAlt ?? `League of Legends tactical gameplay image for ${post.title}`}
+              width={960}
+              height={540}
+              loading="eager"
+              fetchPriority="high"
+              sizes="(min-width: 768px) 720px, 100vw"
+              class="w-full object-cover"
+            />
+            <figcaption class="sr-only">
+              {post.imageAlt ?? `league cheats gameplay screenshot for ${post.title}. Shop Lite or Pro at cheatslol.com.`}
+            </figcaption>
+          </figure>
+
+          {post.supportOf && (
+            <p class="mb-4 rounded-lg border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
+              Primary guide:{' '}
+              <a href={post.supportOf} class="font-medium text-primary hover:underline">
+                {post.supportOf.replace(/^\/blog\/|\/$/g, '').replace(/-/g, ' ')}
+              </a>
+              . This page adds context to that guide.
+            </p>
+          )}
+
+          <header class="blog-article__header">
+            <h1 class="blog-article__title">{post.title}</h1>
+            <p class="blog-article__lead">{post.desc}</p>
+            <p class="blog-article__context">{contextNote}</p>
+            <p class="blog-article__byline">
+              <Icon name="users" size={14} />
+              <a href={authorProfile.profilePath} class="font-medium text-primary hover:underline">
+                {authorProfile.name}
+              </a>
+              <span class="text-muted-foreground"> · {authorProfile.role}</span>
+            </p>
+          </header>
+
+          <Prose class="blog-article__prose prose-headings:scroll-mt-24 max-w-none text-left">
+            {post.body.map((block: BlogBlock) => {
+              if (block.type === 'h2') {
+                const id = slugify(block.text);
+                return <h2 id={id}>{block.text}</h2>;
+              }
+              if (block.type === 'h3') {
+                const id = slugify(block.text);
+                return <h3 id={id}>{block.text}</h3>;
+              }
+              if (block.type === 'ul') {
+                return (
+                  <ul>
+                    {block.items.map((item) => (
+                      <li set:html={linkify(item)} />
+                    ))}
+                  </ul>
+                );
+              }
+              if (block.type === 'table') {
+                return (
+                  <div class="overflow-x-auto">
+                    <table>
+                      <thead>
+                        <tr>
+                          {block.headers.map((header) => (
+                            <th>{header}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {block.rows.map((row) => (
+                          <tr>
+                            {row.map((cell) => (
+                              <td set:html={linkify(cell)} />
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                );
+              }
+              if (block.type === 'cta') {
+                return (
+                  <BlogPostCta
+                    title={block.title}
+                    html={linkify(block.text)}
+                    href={resolveCheckoutHref(block.href)}
+                  />
+                );
+              }
+              return <p set:html={linkify(block.text)} />;
+            })}
+          </Prose>
+
+          <p class="blog-article__outro">{editorOutro}</p>
+
+          <nav class="blog-article__actions" aria-label="Continue reading">
+            <Button as="a" href={checkoutPath('league')} variant="primary" aria-label={t.ui.checkoutAria}>
+              Finish article checkout
+              <Icon name="arrowRight" size={17} />
+            </Button>
+            <Button as="a" href={ROUTES.products} variant="outline">
+              Browse products hub
+            </Button>
+            <Button as="a" href={blogPostPath('buy-guide')} variant="outline">
+              Subscription worth it?
+            </Button>
+            <Button as="a" href={ROUTES.blog} variant="outline">
+              More cheat guides
+              <Icon name="arrowRight" size={17} />
+            </Button>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <SiteFaqSection
+    items={blogFaqs}
+    titleId={`blog-faq-${post.slug}`}
+    class="border-t border-border bg-muted/20"
+  />
+</BaseLayout>

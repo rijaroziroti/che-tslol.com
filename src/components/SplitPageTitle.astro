@@ -1,0 +1,26 @@
+---
+/**
+ * Primary page title: one H1 + optional purple accent H2 (slightly smaller).
+ */
+interface Props {
+  main: string;
+  accent?: string;
+  h1Id?: string;
+  /** default matches common inner pages; operator passes larger classes. */
+  h1Class?: string;
+  accentClass?: string;
+}
+
+const {
+  main,
+  accent,
+  h1Id,
+  h1Class = 'text-3xl font-bold normal-case tracking-tight md:text-4xl',
+  accentClass = 'text-xl font-semibold normal-case tracking-tight text-primary md:text-2xl',
+} = Astro.props;
+---
+
+<div class="page-title-stack space-y-1.5">
+  <h1 id={h1Id} class:list={[h1Class]}>{main}</h1>
+  {accent ? <h2 class:list={[accentClass]}>{accent}</h2> : null}
+</div>

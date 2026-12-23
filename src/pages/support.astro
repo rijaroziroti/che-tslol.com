@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { t } from '../i18n';
+import { resolvePageSeo } from '../config/seo';
+import { getPageH1, getPageH2 } from '../config/pageSeo';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ContactSupportSection from '../components/ContactSupportSection.astro';
+import SupportBuyersStaySection from '../components/SupportBuyersStaySection.astro';
+import SupportPlatformSection from '../components/SupportPlatformSection.astro';
+import SeoRelatedLinks from '../components/SeoRelatedLinks.astro';
+import { breadcrumbSchema, organizationSchema, webPageSchema } from '../utils/schema';
+
+const seo = resolvePageSeo('/support/');
+const supportH1 = getPageH1('/support/');
+const supportH2 = getPageH2('/support/');
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  jsonLd={[
+    organizationSchema(),
+    webPageSchema({
+      name: t.support.title,
+      description: t.support.subtitle,
+      url: '/support/',
+    }),
+    breadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Support', path: '/support/' },
+    ]),
+  ]}
+>
+  <div class="mx-auto max-w-6xl px-5 pt-8 md:pt-10">
+    <Breadcrumbs
+      items={[
+        { name: 'Home', path: '/' },
+        { name: 'Support', path: '/support/' },
+      ]}
+    />
+  </div>
+  <ContactSupportSection
+    titleId="support-page-title"
+    titleMain={supportH1}
+    titleAccent={supportH2}
+  />
+  <SupportPlatformSection />
+  <SupportBuyersStaySection />
+  <div class="mx-auto max-w-6xl px-5 pb-16">
+    <SeoRelatedLinks />
+  </div>
+</BaseLayout>
